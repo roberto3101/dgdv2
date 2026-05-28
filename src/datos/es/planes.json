@@ -1,0 +1,1039 @@
+{
+  "eyebrow": "Planes oficiales Codeplex",
+  "titulo": "Planes y precios oficiales",
+  "descripcion": "Lista de precios de Codeplex Software. Precios incluyen IGV. Incluye actualizaciones.",
+  "ctaCotizar": "Cotizar implementación",
+  "ctaConsulta": "Hablar con un consultor",
+  "ctaAdquirir": "Adquirir",
+  "ctaDetalles": "Ver detalles",
+  "ctaOcultarDetalles": "Ocultar detalles",
+  "monedaMes": "S/ {n} /mes",
+  "monedaUnico": "S/ {n} pago único",
+  "gratuito": "Gratuito",
+  "incluyeIgv": "Precios Inc. IGV",
+  "incluyeActualizaciones": "Incluye actualizaciones",
+  "popularBadge": "MÁS POPULAR",
+  "verBrochure": "Sectores: Ferreterías · Farmacias · Bodegas · Minimarkets · Constructoras · Fábricas",
+  "etiquetaIncluyeTodo": "Incluye todo lo del",
+  "etiquetaModulosIncluidos": "Módulos incluidos",
+  "etiquetaNuevosModulos": "Módulos nuevos vs plan anterior",
+  "etiquetaSoloCapacidad": "Mismas funciones del plan anterior, mayor capacidad",
+  "etiquetaPlanBase": "Plan base",
+  "modulosIncluidos": "Módulos incluidos en este plan",
+  "familias": [
+    {
+      "slug": "contaplex",
+      "name": "Contaplex",
+      "subtitulo": "Gestión Contable",
+      "icon": "calc",
+      "variantes": [
+        {
+          "slug": "gratuito",
+          "name": "Plan Gratuito",
+          "modo": "single",
+          "tiers": [
+            {
+              "key": "gratuito",
+              "name": "Gratuito",
+              "price": "0",
+              "priceLabel": "Gratuito",
+              "esBase": true,
+              "empresas": "1 empresa",
+              "comprobantes": "Hasta 20 mil comprobantes/empresa",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Plan de cuentas por empresa",
+                    "Creación de Cajas y Bancos",
+                    "Tipo de cambio automático",
+                    "Impuestos"
+                  ]
+                },
+                {
+                  "title": "Procesos (Importa desde Excel)",
+                  "items": [
+                    "Voucher contable",
+                    "Registro de compras",
+                    "Registro de ventas",
+                    "Registro de caja y bancos",
+                    "Generar Diario",
+                    "Migrar datos de Gestionplex (Compras y ventas)",
+                    "Cancelar caja automática (cobranza a clientes y pago a proveedores)",
+                    "PLE - SIRE",
+                    "Validación de PLE - SIRE"
+                  ]
+                },
+                {
+                  "title": "Libros",
+                  "items": [
+                    "Compras",
+                    "Ventas",
+                    "Caja y Bancos",
+                    "Diario",
+                    "Mayor",
+                    "Balance de comprobación"
+                  ]
+                },
+                {
+                  "title": "Seguridad",
+                  "items": [
+                    "Control de usuarios (sin límite de usuarios)",
+                    "Cambios de claves (reseteo y recuperación por correo)",
+                    "Parametrización"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "independientes",
+          "name": "Independientes",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basic",
+              "name": "Basic",
+              "price": "50",
+              "esBase": true,
+              "empresas": "Hasta 5 empresas",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Creación de Empresas",
+                    "Plan de cuentas por empresa",
+                    "Creación de Cajas y Bancos",
+                    "Tipo de cambio automático",
+                    "Impuestos"
+                  ]
+                },
+                {
+                  "title": "Procesos (Importa desde Excel)",
+                  "items": [
+                    "Voucher contable",
+                    "Registro de compras",
+                    "Registro de ventas (hasta 20 mil comprobantes/empresa)",
+                    "Registro de caja y bancos",
+                    "Generar Diario",
+                    "Genera asientos contables de Gestionplex a Contaplex (compras, ventas, caja, despacho, productos terminados)",
+                    "PLE - SIRE",
+                    "Validación de PLE - SIRE",
+                    "Rendiciones",
+                    "Saldos Iniciales (cuentas por pagar y por cobrar)"
+                  ]
+                },
+                {
+                  "title": "Libros",
+                  "items": [
+                    "Compras",
+                    "Ventas",
+                    "Caja y Bancos",
+                    "Diario",
+                    "Mayor",
+                    "Balance de comprobación",
+                    "Balance General",
+                    "Estado Financiero por Función y por Naturaleza"
+                  ]
+                },
+                {
+                  "title": "Reportes",
+                  "items": [
+                    "Consulta Anual de cuentas",
+                    "Saldo Mensual de cuentas",
+                    "Consulta por Cuentas",
+                    "Compras mensuales",
+                    "Cuentas por Cobrar a clientes (resumido y detallado)",
+                    "Cuentas por Pagar a proveedores (resumido y detallado)",
+                    "DAOT",
+                    "Anexos contables"
+                  ]
+                },
+                {
+                  "title": "Seguridad",
+                  "items": [
+                    "Control de usuarios (sin límite de usuarios)",
+                    "Cambios de claves (reseteo y recuperación por correo)",
+                    "Parametrización"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "standar",
+              "name": "Standar",
+              "price": "100",
+              "anteriorKey": "basic",
+              "anteriorNombre": "Basic",
+              "empresas": "Hasta 15 empresas",
+              "soloCapacidad": true,
+              "capacidadExtra": "+10 empresas (de 5 a 15)"
+            },
+            {
+              "key": "premium1",
+              "name": "Premium 1",
+              "price": "150",
+              "popular": true,
+              "anteriorKey": "standar",
+              "anteriorNombre": "Standar",
+              "empresas": "Hasta 25 empresas",
+              "capacidadExtra": "+10 empresas (de 15 a 25)",
+              "agrega": [
+                {
+                  "title": "Configuraciones (nuevos)",
+                  "items": [
+                    "Creación de Activos Fijos",
+                    "Registro de Centro de costos"
+                  ]
+                },
+                {
+                  "title": "Procesos (nuevos)",
+                  "items": [
+                    "Registro de letras",
+                    "Asientos por diferencia de tipo de cambio",
+                    "Compensaciones"
+                  ]
+                },
+                {
+                  "title": "Libros (nuevos)",
+                  "items": [
+                    "Activos Fijos"
+                  ]
+                },
+                {
+                  "title": "Reportes (nuevos)",
+                  "items": [
+                    "Determinación de Renta",
+                    "Liquidaciones"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "premium2",
+              "name": "Premium 2",
+              "price": "200",
+              "anteriorKey": "premium1",
+              "anteriorNombre": "Premium 1",
+              "empresas": "Hasta 35 empresas",
+              "soloCapacidad": true,
+              "capacidadExtra": "+10 empresas (de 25 a 35)"
+            },
+            {
+              "key": "premium3",
+              "name": "Premium 3",
+              "price": "250",
+              "anteriorKey": "premium2",
+              "anteriorNombre": "Premium 2",
+              "empresas": "Hasta 45 empresas",
+              "soloCapacidad": true,
+              "capacidadExtra": "+10 empresas (de 35 a 45)"
+            },
+            {
+              "key": "gold",
+              "name": "Gold",
+              "price": "300",
+              "anteriorKey": "premium3",
+              "anteriorNombre": "Premium 3",
+              "empresas": "Hasta 55 empresas",
+              "capacidadExtra": "+10 empresas (de 45 a 55)",
+              "agrega": [
+                {
+                  "title": "Libros (nuevos)",
+                  "items": [
+                    "Estado de Flujo de Efectivo",
+                    "Estado de Cambios en el Patrimonio",
+                    "Libro de Retenciones"
+                  ]
+                }
+              ]
+            }
+          ],
+          "tablaVolumen": {
+            "titulo": "Planes por volumen — Tabla de precios Contaplex",
+            "headers": [
+              "N° de empresas (hasta)",
+              "Plan S/.",
+              "Nombre"
+            ],
+            "rows": [
+              ["100", "350.00", "Gold 1"],
+              ["150", "400.00", "Gold 1"],
+              ["200", "450.00", "Gold 3"],
+              ["250", "500.00", "Gold 4"],
+              ["300", "550.00", "Gold 5"],
+              ["350", "600.00", "Gold 6"],
+              ["400", "650.00", "Gold 7"],
+              ["450", "700.00", "Gold 8"],
+              ["500", "750.00", "Gold 9"],
+              ["550", "800.00", "Gold 10"],
+              ["600", "850.00", "Gold 11"],
+              ["650", "900.00", "Gold 12"],
+              ["700", "950.00", "Gold 13"]
+            ]
+          }
+        },
+        {
+          "slug": "empresarial",
+          "name": "Empresas",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basic",
+              "name": "Basic",
+              "price": "150",
+              "esBase": true,
+              "empresas": "1 empresa",
+              "comprobantes": "Hasta 50 mil comprobantes/mes",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Creación de Empresas",
+                    "Plan de cuentas por empresa",
+                    "Creación de Cajas y Bancos",
+                    "Tipo de cambio automático",
+                    "Impuestos",
+                    "Creación de Activos Fijos",
+                    "Registro de Centro de costos"
+                  ]
+                },
+                {
+                  "title": "Procesos (Importa desde Excel)",
+                  "items": [
+                    "Voucher contable",
+                    "Registro de compras",
+                    "Registro de ventas",
+                    "Registro de caja y bancos",
+                    "Registro de letras",
+                    "Generar Diario",
+                    "Genera asientos contables de Gestionplex a Contaplex (compras, ventas, caja, despacho, productos terminados)",
+                    "PLE",
+                    "Validación de PLE",
+                    "Rendiciones",
+                    "Saldos Iniciales (cuentas por pagar y por cobrar)",
+                    "Asientos por diferencia de tipo de cambio",
+                    "Compensaciones"
+                  ]
+                },
+                {
+                  "title": "Libros",
+                  "items": [
+                    "Compras",
+                    "Ventas",
+                    "Caja y Bancos",
+                    "Diario",
+                    "Mayor",
+                    "Balance de comprobación",
+                    "Balance General",
+                    "Estado Financiero por Función y por Naturaleza",
+                    "Estado de Flujo de Efectivo",
+                    "Estado de Cambios en el Patrimonio",
+                    "Activos Fijos",
+                    "Libro de Retenciones"
+                  ]
+                },
+                {
+                  "title": "Reportes",
+                  "items": [
+                    "Consulta Anual de cuentas",
+                    "Saldo Mensual de cuentas",
+                    "Consulta por Cuentas",
+                    "Compras mensuales",
+                    "Cuentas por Cobrar a clientes (resumido y detallado)",
+                    "Cuentas por Pagar a proveedores (resumido y detallado)",
+                    "DAOT",
+                    "Anexos contables",
+                    "Determinación de Renta",
+                    "Liquidaciones",
+                    "Liquidación de IGV",
+                    "Liquidación de Impuestos"
+                  ]
+                },
+                {
+                  "title": "Seguridad",
+                  "items": [
+                    "Control de usuarios (sin límite de usuarios)",
+                    "Cambios de claves (reseteo y recuperación por correo)",
+                    "Parametrización"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "gold",
+              "name": "Gold",
+              "price": "300",
+              "popular": true,
+              "anteriorKey": "basic",
+              "anteriorNombre": "Basic",
+              "empresas": "1 empresa",
+              "comprobantes": "Hasta 100 mil comprobantes/mes",
+              "comprobantesExtra": "+50 mil comprobantes/mes (de 50 mil a 100 mil)",
+              "agrega": [
+                {
+                  "title": "App Móvil Gerencial (nuevo)",
+                  "items": [
+                    "Resumen de ingresos y egresos",
+                    "Saldo de bancos",
+                    "Cuentas por cobrar (detalle y resumen)",
+                    "Cuentas por pagar (detalle y resumen)",
+                    "Flujo de Caja"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gestionplex",
+      "name": "Gestionplex",
+      "subtitulo": "Software de logística empresarial para tu empresa",
+      "icon": "box",
+      "variantes": [
+        {
+          "slug": "comercial",
+          "name": "Comercial",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "p100",
+              "name": "Comercial 100",
+              "price": "100",
+              "esBase": true,
+              "sucursales": "1 sucursal",
+              "sucursalesNota": "+S/.50 por sucursal adicional",
+              "comprobantes": "Comprobantes ilimitados",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Comprobantes con logo y datos de tu empresa",
+                    "Impresiones en A4, A45, 80mm, 57mm",
+                    "Importación de productos con varias presentaciones",
+                    "Importación de precios",
+                    "Registro de Vendedores",
+                    "Importación de Inventarios"
+                  ]
+                },
+                {
+                  "title": "Ventas",
+                  "items": [
+                    "Cotizaciones",
+                    "Notas de Pedido",
+                    "Ventas Normal, POS y con código de barras",
+                    "Salidas de Almacén",
+                    "Guías de remisión de Clientes y transportista",
+                    "Panel de consulta de comprobantes",
+                    "Envíos a la SUNAT de forma automática",
+                    "Envíos automáticos de XML, PDF, CDR a clientes por Email o WhatsApp",
+                    "Certificado digital SUNAT",
+                    "Web, Android, iOS",
+                    "Sistema Contable GRATIS (versión Basic)",
+                    "Usuarios ilimitados"
+                  ]
+                },
+                {
+                  "title": "Inventarios",
+                  "items": [
+                    "Registro de Inventario físico y valorizado",
+                    "Importación de inventarios desde Excel"
+                  ]
+                },
+                {
+                  "title": "Reportes",
+                  "items": [
+                    "Kardex detallado y resumido físico",
+                    "Kardex detallado y resumen valorizado",
+                    "Reporte de ventas por vendedor",
+                    "Reporte de utilidades de ventas, por documento, mes",
+                    "Gráficos de ventas y utilidades",
+                    "Stock por laboratorio",
+                    "Ranking de productos en unidades y soles, por sucursal",
+                    "Comisiones",
+                    "Bancarización",
+                    "Reporte de ingresos y salidas de almacén",
+                    "Reposición de stock"
+                  ]
+                },
+                {
+                  "title": "Soporte",
+                  "items": [
+                    "Video Tutoriales",
+                    "Asesoría personalizada",
+                    "Soporte personalizado",
+                    "Soporte por WhatsApp, Tickets y Email"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p150",
+              "name": "Comercial 150",
+              "price": "150",
+              "anteriorKey": "p100",
+              "anteriorNombre": "Comercial 100",
+              "sucursales": "2 sucursales",
+              "sucursalesNota": "+S/.50 por sucursal adicional",
+              "sucursalesExtra": "+1 sucursal incluida (de 1 a 2)",
+              "comprobantes": "Comprobantes ilimitados",
+              "agrega": [
+                {
+                  "title": "Transferencias (nuevo)",
+                  "items": [
+                    "Solicitud de mercadería",
+                    "Despacho de Mercadería",
+                    "Registro de ingreso de mercadería"
+                  ]
+                },
+                {
+                  "title": "Tesorería (nuevo)",
+                  "items": [
+                    "Creación de cajas y bancos",
+                    "Apertura y cierre de cajas por turnos y sucursal",
+                    "Facturación y ventas por turnos",
+                    "Registro de pagos de planilla de personal",
+                    "Transferencia de dinero entre caja y bancos",
+                    "Registro de ingresos y egresos sin comprobante y clasificados",
+                    "Carga de constancia de pago en formato JPG, PDF y DOC",
+                    "Cuentas por cobrar y cuentas por pagar"
+                  ]
+                },
+                {
+                  "title": "Reportes (nuevos)",
+                  "items": [
+                    "Reporte de Caja detallado",
+                    "Reporte de Caja Resumido",
+                    "Reporte de caja analítica"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p200",
+              "name": "Comercial 200",
+              "price": "200",
+              "popular": true,
+              "anteriorKey": "p150",
+              "anteriorNombre": "Comercial 150",
+              "sucursales": "2 sucursales",
+              "sucursalesNota": "+S/.50 por sucursal adicional",
+              "comprobantes": "Comprobantes ilimitados",
+              "agrega": [
+                {
+                  "title": "Cuentas Corrientes (nuevo)",
+                  "items": [
+                    "Ingreso de saldos iniciales de Clientes (facturas pendientes por cobrar al iniciar control)",
+                    "Ingreso de saldos iniciales de Proveedores (facturas pendientes por pagar al iniciar control)",
+                    "Ingreso de saldos iniciales de Auxiliares (cuentas pendientes por rendir al iniciar control)",
+                    "Detalle y Resumen de facturas por cobrar a clientes (histórico, pendientes, cobrados)",
+                    "Detalle y Resumen de facturas por pagar a proveedores (histórico, pendientes, cobrados)",
+                    "Detalle y Resumen de cuentas por rendir de auxiliares (histórico, pendientes, cobrados)"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p300",
+              "name": "Comercial 300",
+              "price": "300",
+              "anteriorKey": "p200",
+              "anteriorNombre": "Comercial 200",
+              "sucursales": "2 sucursales",
+              "sucursalesNota": "+S/.50 por sucursal adicional",
+              "comprobantes": "Comprobantes ilimitados",
+              "agrega": [
+                {
+                  "title": "Compras avanzadas (nuevo)",
+                  "items": [
+                    "Requerimientos",
+                    "Aprobación de requerimientos",
+                    "Cotizaciones",
+                    "Orden de compra",
+                    "Guías de remisión proveedores",
+                    "Factura de compras"
+                  ]
+                },
+                {
+                  "title": "Producción (nuevo)",
+                  "items": [
+                    "Despacho a producción / consumo propio",
+                    "Ingreso de productos terminados",
+                    "Asientos contables por cada proceso",
+                    "Control por centro de costo"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p450",
+              "name": "Comercial 450",
+              "price": "450",
+              "anteriorKey": "p300",
+              "anteriorNombre": "Comercial 300",
+              "sucursales": "2 sucursales",
+              "sucursalesNota": "+S/.50 por sucursal adicional",
+              "comprobantes": "Comprobantes ilimitados",
+              "agrega": [
+                {
+                  "title": "Centro de costos (nuevo)",
+                  "items": [
+                    "Creación de centro de costo",
+                    "Registro de compras con centro de costo",
+                    "Registro de caja y bancos con centro de costo",
+                    "Registro de despachos a producción y consumo por centro de costo",
+                    "Reporte de Centro de costo (resumido y detallado)",
+                    "Exportación a Excel de centro de costo"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "grifo",
+          "name": "Grifo",
+          "modo": "single",
+          "implementacion": "Implementación y configuraciones del módulo Grifo (adaptación según forma de trabajo, dominio personal, modificación o creación de reportes — previo análisis). S/ 3,000.00 pago único inicial.",
+          "tiers": [
+            {
+              "key": "grifo",
+              "name": "Grifo",
+              "price": "350",
+              "esBase": true,
+              "sucursales": "1 sucursal",
+              "sucursalesNota": "+S/.150 por sucursal adicional",
+              "comprobantes": "Comprobantes ilimitados",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Comprobantes con logo y datos de tu empresa",
+                    "Impresiones en A4, A45, 80mm, 57mm",
+                    "Importación de productos con varias presentaciones",
+                    "Importación de precios",
+                    "Registro de Vendedores",
+                    "Importación de Inventarios"
+                  ]
+                },
+                {
+                  "title": "Compras",
+                  "items": [
+                    "Requerimientos",
+                    "Aprobación de requerimientos",
+                    "Cotizaciones",
+                    "Orden de compra",
+                    "Guías de remisión proveedores",
+                    "Factura de compras"
+                  ]
+                },
+                {
+                  "title": "Ventas",
+                  "items": [
+                    "Cotizaciones",
+                    "Notas de Pedido",
+                    "Ventas Normal, POS y con código de barras",
+                    "Salidas de Almacén",
+                    "Guías de remisión de Clientes y transportista",
+                    "Panel de consulta de comprobantes",
+                    "Envíos a la SUNAT de forma automática",
+                    "Envíos automáticos de XML, PDF, CDR a clientes por Email o WhatsApp",
+                    "Certificado digital SUNAT",
+                    "Web, Android, iOS",
+                    "Sistema Contable GRATIS (versión limitada)",
+                    "Usuarios ilimitados"
+                  ]
+                },
+                {
+                  "title": "Inventarios",
+                  "items": [
+                    "Registro de Inventario físico y valorizado",
+                    "Importación de inventarios desde Excel"
+                  ]
+                },
+                {
+                  "title": "Transferencias",
+                  "items": [
+                    "Solicitud de mercadería",
+                    "Despacho de Mercadería",
+                    "Registro de ingreso de mercadería"
+                  ]
+                },
+                {
+                  "title": "Tesorería",
+                  "items": [
+                    "Creación de cajas y bancos",
+                    "Apertura y cierre de cajas por turnos y sucursal",
+                    "Facturación y ventas por turnos",
+                    "Registro de pagos de planilla de personal",
+                    "Transferencia de dinero entre caja y bancos",
+                    "Registro de ingresos y egresos sin comprobante y clasificados",
+                    "Carga de constancia de pago en formato JPG, PDF y DOC",
+                    "Cuentas por cobrar",
+                    "Cuentas por pagar"
+                  ]
+                },
+                {
+                  "title": "Reportes",
+                  "items": [
+                    "Kardex detallado y resumido físico",
+                    "Kardex detallado y resumen valorizado",
+                    "Reporte de ventas por vendedor",
+                    "Reporte de utilidades de ventas, por documento, mes",
+                    "Gráficos de ventas y utilidades",
+                    "Stock por laboratorio",
+                    "Ranking de productos en unidades y soles, por sucursal",
+                    "Comisiones",
+                    "Bancarización",
+                    "Reporte de ingresos y salidas de almacén",
+                    "Reposición de stock",
+                    "Reporte de Caja detallado",
+                    "Reporte de Caja Resumido",
+                    "Reporte de caja analítica"
+                  ]
+                },
+                {
+                  "title": "Cuentas Corrientes",
+                  "items": [
+                    "Ingreso de saldos iniciales de Clientes",
+                    "Ingreso de saldos iniciales de Proveedores",
+                    "Ingreso de saldos iniciales de Auxiliares",
+                    "Detalle y Resumen de facturas por cobrar a clientes",
+                    "Detalle y Resumen de facturas por pagar a proveedores",
+                    "Detalle y Resumen de cuentas por rendir de auxiliares"
+                  ]
+                },
+                {
+                  "title": "Producción",
+                  "items": [
+                    "Despacho a producción / consumo propio",
+                    "Ingreso de productos terminados",
+                    "Asientos contables por cada proceso",
+                    "Control por centro de costo"
+                  ]
+                },
+                {
+                  "title": "Módulo Grifo",
+                  "items": [
+                    "Creación de Islas, mangueras, surtidores",
+                    "Configuración de combustible según islas, mangueras y surtidores",
+                    "Registro de clientes para emisión de tickets de regalo (en Fac y Bol, en vales o fin de mes a través de canjes)",
+                    "Inicio y cierre de sesión",
+                    "Apertura de turno por isla excluyendo las islas aperturadas",
+                    "Venta de combustible con Fac, Bol y vales",
+                    "Búsqueda de cliente por placa",
+                    "Venta por galones o soles",
+                    "Registro de pago con varios métodos de pago (Visa, Yape, Plin, etc.)",
+                    "Impresión de tickets de regalo después de emitir un comprobante según configuración previa de cliente",
+                    "Registro de contómetro: apertura y cierre de turno registrando las marcaciones de los surtidores",
+                    "Liquidación de vales de crédito (genera facturas a partir de vales, emite ticket de regalo Serafín, registra salidas no facturadas e imprime vale de salida)",
+                    "Registro de efectivo (registra dinero entregado e imprime vale)",
+                    "Ticket de regalo: ver, reimprimir y generar nuevos a partir de uno o más comprobantes",
+                    "Canje de tickets: registrar tickets canjeados en un día",
+                    "Reportes: ventas del día en efectivo y depósito, vales de crédito y facturas, exportable a Excel",
+                    "Control de usuarios: permisos y niveles de seguridad",
+                    "Repartir el galonaje de vales en varias razones sociales de un solo cliente",
+                    "Cliente con varias razones sociales",
+                    "Reportes de cuentas por cobrar por cliente y por razón social",
+                    "Emisión de guías de remisión con código SCOP",
+                    "Comprobantes canjeados sin referencia del vale donde se originó"
+                  ]
+                },
+                {
+                  "title": "Soporte",
+                  "items": [
+                    "Video Tutoriales",
+                    "Asesoría personalizada",
+                    "Soporte personalizado",
+                    "Soporte por WhatsApp, Tickets y Email"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "restaurantes",
+          "name": "Restaurantes",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basico",
+              "name": "Básico",
+              "price": "150",
+              "esBase": true,
+              "sucursales": "Hasta 2 sucursales",
+              "comprobantes": "Comprobantes ilimitados",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Comprobantes con logo y datos de tu empresa",
+                    "Impresiones en A4, A45, 80mm, 57mm",
+                    "Importación de productos con varias presentaciones",
+                    "Importación de precios",
+                    "Registro de Vendedores",
+                    "Importación de Inventarios"
+                  ]
+                },
+                {
+                  "title": "Ventas comida rápida",
+                  "items": [
+                    "Ventas POS",
+                    "Panel de consulta de comprobantes",
+                    "Envíos a la SUNAT de forma automática",
+                    "Envíos automáticos de XML, PDF, CDR a clientes por Email y WhatsApp",
+                    "Certificado digital",
+                    "Web, Android, iOS",
+                    "Sistema Contable GRATIS (versión Basic)"
+                  ]
+                },
+                {
+                  "title": "Ventas en Restaurante",
+                  "items": [
+                    "Creación de salones y mesas",
+                    "Registro de Pedidos",
+                    "Impresión de comanda",
+                    "Estado de pedido en cocina (en proceso y listo)",
+                    "Emisión de pre-cuenta",
+                    "Cobranza en caja y emisión de comprobante",
+                    "Control de Delivery"
+                  ]
+                },
+                {
+                  "title": "Tesorería",
+                  "items": [
+                    "Creación de cajas y bancos",
+                    "Apertura y cierre de cajas por turnos y sucursal",
+                    "Registro de entregas por rendir",
+                    "Transferencia de dinero entre caja y bancos",
+                    "Registro y clasificación de gastos sin comprobante",
+                    "Carga de constancia de pago en formato JPG, PDF, DOC",
+                    "Reporte de cuadre de caja (Detallado y Resumido)"
+                  ]
+                },
+                {
+                  "title": "Soporte",
+                  "items": [
+                    "Videos Tutoriales",
+                    "Asesoría personalizada",
+                    "Soporte personalizado",
+                    "Soporte por WhatsApp, Tickets y Email"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "gold",
+              "name": "Gold",
+              "price": "300",
+              "popular": true,
+              "anteriorKey": "basico",
+              "anteriorNombre": "Básico",
+              "sucursales": "Hasta 3 sucursales",
+              "sucursalesExtra": "+1 sucursal incluida (de 2 a 3)",
+              "comprobantes": "Comprobantes ilimitados",
+              "soloCapacidad": true
+            }
+          ]
+        },
+        {
+          "slug": "transporte",
+          "name": "Transporte",
+          "modo": "single",
+          "tiers": [
+            {
+              "key": "transporte",
+              "name": "Transporte",
+              "price": "150",
+              "esBase": true,
+              "sucursales": "Hasta 3 sedes o 3 transportistas",
+              "comprobantes": "Comprobantes ilimitados",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Comprobantes con logo y datos de tu empresa",
+                    "Impresiones en A4, A45, 80mm, 57mm",
+                    "Importación de productos con varias presentaciones",
+                    "Importación de precios",
+                    "Registro de Vendedores",
+                    "Importación de Inventarios"
+                  ]
+                },
+                {
+                  "title": "Guías",
+                  "items": [
+                    "Remitente",
+                    "Transportista"
+                  ]
+                },
+                {
+                  "title": "Compras",
+                  "items": [
+                    "Registro de compras con N° de liquidación por cada chofer indicando gastos realizados durante cada viaje"
+                  ]
+                },
+                {
+                  "title": "Ventas",
+                  "items": [
+                    "Cotizaciones",
+                    "Registro de ventas por N° de liquidación",
+                    "Guías de remisión, remitente y transportista",
+                    "Panel de consulta de comprobantes",
+                    "Envíos a la SUNAT de forma automática",
+                    "Envíos automáticos de XML, PDF, CDR a clientes por Email o WhatsApp",
+                    "Certificado digital SUNAT",
+                    "Web, Android, iOS",
+                    "Sistema Contable GRATIS (versión Basic)",
+                    "Usuarios ilimitados"
+                  ]
+                },
+                {
+                  "title": "Transportistas",
+                  "items": [
+                    "Mantenedores de unidades para editar cualquier dato o chofer",
+                    "Hasta 3 sedes o 3 transportistas para que las guías no se mezclen",
+                    "Múltiple canje de guías de remisión transportista con una factura",
+                    "Impresión de datos de traslado y datos del pagador dentro de la Guía de remisión de transportista",
+                    "Registro de viajes programados y creación de rutas"
+                  ]
+                },
+                {
+                  "title": "Tesorería",
+                  "items": [
+                    "Creación de cajas y bancos",
+                    "Registro de N° de liquidación con dinero entregado al conductor para gastos de viaje",
+                    "Registro de gastos sin sustento realizados por los conductores",
+                    "Reporte de liquidación: dinero entregado, dinero rendido con y sin facturas, facturas emitidas por el servicio y utilidad por viaje"
+                  ]
+                },
+                {
+                  "title": "Soporte",
+                  "items": [
+                    "Video Tutoriales",
+                    "Asesoría personalizada",
+                    "Soporte personalizado",
+                    "Soporte por WhatsApp, Tickets y Email"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "facturacion-electronica",
+      "name": "Facturación Electrónica",
+      "subtitulo": "Software empresarial para tu empresa",
+      "icon": "receipt",
+      "variantes": [
+        {
+          "slug": "facturacion",
+          "name": "Planes mensuales",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basic",
+              "name": "Plan Basic",
+              "price": "50",
+              "esBase": true,
+              "sucursales": "1 sucursal o almacén",
+              "comprobantes": "Hasta 2,000 comprobantes/mes",
+              "secciones": [
+                {
+                  "title": "Configuraciones",
+                  "items": [
+                    "Comprobantes con logo y datos de tu empresa",
+                    "Impresiones en A4, A45, 80mm, 57mm",
+                    "Importación de productos con varias presentaciones",
+                    "Importación de precios"
+                  ]
+                },
+                {
+                  "title": "Ventas",
+                  "items": [
+                    "Ventas Normal, POS y con código de barras",
+                    "Guías de remisión de Clientes y transportista",
+                    "Panel de consulta de comprobantes",
+                    "Envíos a la SUNAT de forma automática",
+                    "Envíos automáticos de XML, PDF, CDR a clientes por Email o WhatsApp",
+                    "Certificado digital SUNAT",
+                    "Web, Android, iOS",
+                    "Sistema Contable GRATIS (versión Basic)",
+                    "Usuarios ilimitados"
+                  ]
+                },
+                {
+                  "title": "Soporte",
+                  "items": [
+                    "Video Tutoriales",
+                    "Asesoría personalizada",
+                    "Soporte personalizado",
+                    "Soporte por WhatsApp, Tickets y Email"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "premium",
+              "name": "Plan Premium",
+              "price": "150",
+              "popular": true,
+              "anteriorKey": "basic",
+              "anteriorNombre": "Plan Basic",
+              "sucursales": "3 sucursales o almacenes",
+              "sucursalesExtra": "+2 sucursales incluidas (de 1 a 3)",
+              "comprobantes": "Hasta 2,000 comprobantes/mes",
+              "soloCapacidad": true
+            },
+            {
+              "key": "gold",
+              "name": "Plan Gold",
+              "price": "200",
+              "anteriorKey": "premium",
+              "anteriorNombre": "Plan Premium",
+              "sucursales": "4 sucursales o almacenes",
+              "sucursalesExtra": "+1 sucursal incluida (de 3 a 4)",
+              "comprobantes": "Hasta 2,000 comprobantes/mes",
+              "soloCapacidad": true
+            }
+          ],
+          "extras": {
+            "titulo": "Plan Adicional — al superar los 2,000 comprobantes",
+            "subtitulo": "Costos por paquete adicional de comprobantes electrónicos",
+            "headers": [
+              "Paquete",
+              "Rango",
+              "Precio unitario",
+              "Total"
+            ],
+            "rows": [
+              ["Paquete 1", "Desde 1 hasta 1,000", "S/ 0.030", "S/ 30.00"],
+              ["Paquete 2", "Desde 1,001 hasta 5,000", "S/ 0.0250", "S/ 125.00"],
+              ["Paquete 3", "Desde 5,001 hasta 10,000", "S/ 0.0230", "S/ 200.00"],
+              ["Paquete 4", "Desde 10,001 hasta 50,000", "S/ 0.0200", "S/ 1,000.00"]
+            ],
+            "extra": {
+              "titulo": "Base de datos privada",
+              "items": [
+                "Alojamiento exclusivo de la información de tus clientes",
+                "Mayor velocidad y tiempo de respuesta, canal directo a RENIEC y SUNAT",
+                "Pago único: S/ 1,000.00"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "titulo": "¿Ayuda eligiendo el plan correcto?",
+    "descripcion": "Un consultor de DGD te orienta sobre qué plan de Codeplex se ajusta a tu volumen y qué servicio de implementación necesitas.",
+    "primario": "Hablar con un consultor"
+  }
+}

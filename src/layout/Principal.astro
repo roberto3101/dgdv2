@@ -1,0 +1,863 @@
+---
+import '@estilos/global.css';
+import { LOCALES_HTML, type Idioma } from '@helpers/idiomas';
+
+interface Props {
+  idioma: Idioma;
+  titulo?: string;
+  descripcion?: string;
+}
+const { idioma, titulo, descripcion } = Astro.props;
+
+const NAV: Record<Idioma, Array<{ href: string; label: string }>> = {
+  es: [
+    { href: '/es/',          label: 'Inicio' },
+    { href: '/es/nosotros/', label: 'Nosotros' },
+    { href: '/es/casos/',    label: 'Casos' },
+    { href: '/es/blog/',     label: 'Blog' },
+    { href: '/es/contacto/', label: 'Contacto' },
+  ],
+  en: [
+    { href: '/en/',          label: 'Home' },
+    { href: '/en/nosotros/', label: 'About' },
+    { href: '/en/casos/',    label: 'Cases' },
+    { href: '/en/blog/',     label: 'Blog' },
+    { href: '/en/contacto/', label: 'Contact' },
+  ],
+};
+const planesLabel = idioma === 'es' ? 'Planes' : 'Plans';
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+const otroLabel = otro.toUpperCase();
+const otroFull = idioma === 'es' ? 'English' : 'Español';
+const ariaSwitch = idioma === 'es' ? 'Switch to English' : 'Cambiar a español';
+const ariaNav = idioma === 'es' ? 'Navegación principal' : 'Main navigation';
+
+const pageTitle = titulo ?? (idioma === 'es' ? 'DGD Enterprise — Planes y precios oficiales' : 'DGD Enterprise — Official plans and pricing');
+const pageDesc = descripcion ?? (idioma === 'es'
+  ? 'Planes oficiales de Codeplex implementados por DGD Enterprise en Perú. ContaPlex, GestiónPlex y Facturación SUNAT.'
+  : 'Official Codeplex plans implemented by DGD Enterprise in Peru. ContaPlex, GestiónPlex and SUNAT Invoicing.');
+
+const hereRaw = Astro.url.pathname;
+const here = hereRaw.endsWith('/') ? hereRaw : hereRaw + '/';
+// Only the exact home href ("/es/", "/en/") matches the home route to avoid
+// every page matching home; deeper pages match by prefix excluding the locale root.
+const isActive = (href: string) => {
+  if (href === '/es/' || href === '/en/') return here === href;
+  return here === href || here.startsWith(href);
+};
+---
+<!DOCTYPE html>
+<html lang={LOCALES_HTML[idioma]} style="scrollbar-gutter: stable;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="keywords" content="ContaPlex precios, GestiónPlex planes, Facturación SUNAT Perú, planes Codeplex, software contable PYME, ERP Perú precios" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="author" content="DGD Enterprise" />
+    <meta name="publisher" content="DGD Enterprise S.A.C." />
+    <meta name="theme-color" content="#041A2E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#D4AF37" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta http-equiv="content-language" content={LOCALES_HTML[idioma]} />
+    <meta name="geo.region" content="PE-LIM" />
+    <meta name="geo.placename" content="Lima" />
+    <meta name="geo.position" content="-12.10;-76.97" />
+    <meta name="ICBM" content="-12.10, -76.97" />
+    <meta name="application-name" content="DGD Enterprise" />
+    <meta name="apple-mobile-web-app-title" content="DGD Enterprise" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="msapplication-TileColor" content="#041A2E" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+
+    <link rel="canonical" href={`https://dgd-enterprise.pe${Astro.url.pathname}`} />
+    <link rel="alternate" hreflang="es" href={`https://dgd-enterprise.pe/es${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`} />
+    <link rel="alternate" hreflang="en" href={`https://dgd-enterprise.pe/en${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://dgd-enterprise.pe/es${Astro.url.pathname.replace(/^\/[a-z]{2}/, '')}`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={`https://dgd-enterprise.pe${Astro.url.pathname}`} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_PE' : 'en_US'} />
+    <meta property="og:locale:alternate" content={idioma === 'es' ? 'en_US' : 'es_PE'} />
+    <meta property="og:site_name" content="DGD Enterprise" />
+    <meta property="og:image" content="https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="DGD Enterprise — Planes oficiales Codeplex Perú" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content="https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp" />
+    <meta name="twitter:site" content="@dgd_enterprise" />
+    <meta name="twitter:creator" content="@dgd_enterprise" />
+
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500;600&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+    {/* Structured data — Organization + WebPage for the planes route */}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': ['Organization', 'LocalBusiness'],
+      '@id': 'https://dgd-enterprise.pe/#organization',
+      name: 'DGD Enterprise',
+      legalName: 'Grupo DGD & Systems Perú S.A.C.',
+      url: 'https://dgd-enterprise.pe',
+      logo: 'https://dgd-enterprise.pe/logo.png',
+      telephone: '+51-1-748-9999',
+      email: 'contacto@dgd-enterprise.pe',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Av. La Encalada 1257, of. 802',
+        addressLocality: 'Santiago de Surco',
+        addressRegion: 'Lima',
+        postalCode: '15023',
+        addressCountry: 'PE',
+      },
+      areaServed: { '@type': 'Country', name: 'Peru' },
+      priceRange: '$',
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: `https://dgd-enterprise.pe${Astro.url.pathname}`,
+      name: pageTitle,
+      description: pageDesc,
+      inLanguage: LOCALES_HTML[idioma],
+      isPartOf: { '@id': 'https://dgd-enterprise.pe/#organization' },
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: idioma === 'es' ? 'Inicio' : 'Home', item: `https://dgd-enterprise.pe/${idioma}/` },
+          { '@type': 'ListItem', position: 2, name: idioma === 'es' ? 'Planes' : 'Plans', item: `https://dgd-enterprise.pe/${idioma}/planes/` },
+        ],
+      },
+    })} />
+  </head>
+  <body data-page="planes" class="user-select-text">
+    <!-- DGD top pill nav (consistent with Sandia pages) -->
+    <nav class="dgd-nav-wrap" aria-label={ariaNav}>
+      <a href={`/${idioma}/`} class="dgd-nav-brand" aria-label="DGD Enterprise">
+        <img src="/logo.png" alt="" width="36" height="36" />
+        <span>DGD<em>.enterprise</em></span>
+      </a>
+      <div class="dgd-nav-row" role="menubar">
+        {NAV[idioma].map((l) => (
+          <a href={l.href} class={`dgd-nav-pill${isActive(l.href) ? ' is-active' : ''}`}>{l.label}</a>
+        ))}
+        <a href={`/${idioma}/planes/`} class={`dgd-nav-pill dgd-nav-pill--accent${isActive(`/${idioma}/planes/`) ? ' is-active' : ''}`}>{planesLabel}</a>
+        <div class="dgd-nav-lang" role="group" aria-label="Idioma / Language">
+          <span class="dgd-nav-lang-current" aria-current="true">{idioma.toUpperCase()}</span>
+          <a href={`/${otro}/planes/`} class="dgd-nav-lang-other" aria-label={ariaSwitch} title={otroFull}>{otroLabel}</a>
+        </div>
+      </div>
+      <button class="dgd-nav-burger" type="button" aria-label={ariaNav} aria-controls="dgd-nav-mobile" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="dgd-nav-mobile" id="dgd-nav-mobile" hidden>
+        {NAV[idioma].map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={`/${idioma}/planes/`} class="dgd-nav-pill--accent">{planesLabel}</a>
+        <a href={`/${otro}/planes/`} class="dgd-nav-lang-other">{otroLabel} · {otroFull}</a>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="dgd-foot">
+      <div class="dgd-foot-inner">
+        <div class="dgd-foot-brand">
+          <img src="/logo.png" alt="" width="40" height="40" />
+          <div>
+            <strong>DGD Enterprise</strong>
+            <p>{idioma === 'es' ? 'Partner oficial de Codeplex en Perú.' : 'Official Codeplex partner in Peru.'}</p>
+          </div>
+        </div>
+        <div class="dgd-foot-cols">
+          <div>
+            <h4>{idioma === 'es' ? 'Productos' : 'Products'}</h4>
+            <a href={`/${idioma}/planes/`}>ContaPlex</a>
+            <a href={`/${idioma}/planes/`}>GestiónPlex</a>
+            <a href={`/${idioma}/planes/`}>{idioma === 'es' ? 'Facturación SUNAT' : 'SUNAT Invoicing'}</a>
+            <a href={`/${idioma}/planes/`}>{idioma === 'es' ? 'Comparar planes' : 'Compare plans'}</a>
+          </div>
+          <div>
+            <h4>{idioma === 'es' ? 'Empresa' : 'Company'}</h4>
+            <a href={`/${idioma}/nosotros/`}>{idioma === 'es' ? 'Nosotros' : 'About'}</a>
+            <a href={`/${idioma}/casos/`}>{idioma === 'es' ? 'Casos' : 'Cases'}</a>
+            <a href={`/${idioma}/blog/`}>Blog</a>
+            <a href={`/${idioma}/contacto/`}>{idioma === 'es' ? 'Contacto' : 'Contact'}</a>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <a href={`/${idioma}/aviso-legal/`}>{idioma === 'es' ? 'Aviso legal' : 'Legal notice'}</a>
+            <a href={`/${idioma}/privacidad/`}>{idioma === 'es' ? 'Privacidad' : 'Privacy'}</a>
+            <a href="mailto:contacto@dgd-enterprise.pe">contacto@dgd-enterprise.pe</a>
+          </div>
+        </div>
+      </div>
+      <div class="dgd-foot-bottom">
+        <small>&copy; {new Date().getFullYear()} Grupo DGD · {idioma === 'es' ? 'Partner oficial Codeplex en Perú' : 'Official Codeplex partner in Peru'}</small>
+      </div>
+    </footer>
+
+    <style is:global>
+      /* /planes/ adopts the Sandia dark + gold aesthetic to match the rest
+         of the site. The PaginaPlanes/PlanesFamilia/PlanCards components are
+         re-skinned below to fit this palette. */
+      body[data-page="planes"] {
+        font-family: 'Jura', 'Inter', sans-serif;
+        background: #191818;
+        color: #f6f5f5;
+        padding-top: 96px;
+      }
+      body[data-page="planes"] main {
+        background: #191818;
+        position: relative;
+      }
+      body[data-page="planes"] main::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 20% 0%, rgba(231,179,102,.12) 0%, transparent 50%),
+          radial-gradient(ellipse at 80% 30%, rgba(231,179,102,.06) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      body[data-page="planes"] main > * { position: relative; z-index: 1; }
+
+      /* Heading + base text */
+      body[data-page="planes"] h1, body[data-page="planes"] h2 {
+        font-family: 'Quantico', monospace;
+        color: #f6f5f5;
+        text-transform: uppercase;
+        letter-spacing: .02em;
+        font-weight: 700;
+      }
+      body[data-page="planes"] h1 { color: #f6f5f5; }
+      body[data-page="planes"] .eyebrow {
+        color: #e7b366;
+        font-family: 'Quantico', monospace;
+        font-weight: 700;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      body[data-page="planes"] p { color: #d2cfcf; }
+
+      /* Selector pills (the family-of-product tabs) */
+      body[data-page="planes"] .selector-secciones-wrap {
+        background: linear-gradient(180deg, rgba(25,24,24,1) 0%, rgba(25,24,24,.92) 100%);
+        border-bottom: 1px solid rgba(231,179,102,.18);
+      }
+      body[data-page="planes"] .selector-secciones {
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(231,179,102,.25);
+        border-radius: 999px;
+        padding: 6px;
+      }
+      body[data-page="planes"] .selector-btn {
+        color: #b2aeae;
+        background: transparent;
+        font-family: 'Quantico', monospace;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      body[data-page="planes"] .selector-btn:hover {
+        color: #e7b366;
+        background: rgba(231, 179, 102, .08);
+      }
+      body[data-page="planes"] .selector-btn.active {
+        background: #e7b366;
+        color: #191818;
+        box-shadow: 0 8px 24px -8px rgba(231,179,102,.45);
+      }
+      body[data-page="planes"] .selector-btn svg,
+      body[data-page="planes"] .selector-btn img {
+        filter: brightness(1) saturate(.8);
+      }
+
+      /* Meta pills under hero ("Inc. IGV", "Incluye actualizaciones") */
+      body[data-page="planes"] .meta-pill {
+        background: rgba(231, 179, 102, .12);
+        color: #faf1da;
+        border: 1px solid rgba(231, 179, 102, .25);
+      }
+      body[data-page="planes"] .meta-pill svg { color: #e7b366; }
+      body[data-page="planes"] .planes-sectores { color: #b2aeae; }
+
+      /* Plan cards (the actual pricing cards) — works alongside PlanCards.astro's scoped styles. */
+      body[data-page="planes"] :is([class*="plan-card"], .plan-card, .planes-card) {
+        background: rgba(255,255,255,.03) !important;
+        border: 1px solid rgba(231,179,102,.18) !important;
+        color: #f6f5f5 !important;
+      }
+      body[data-page="planes"] :is(.plan-card, .planes-card):hover {
+        border-color: rgba(231,179,102,.5) !important;
+      }
+      body[data-page="planes"] :is(.plan-card[data-popular="true"], .planes-card[data-popular="true"], .plan-card.popular, .planes-card.popular) {
+        border-color: #e7b366 !important;
+        box-shadow: 0 30px 80px -30px rgba(231,179,102,.4) !important;
+      }
+
+      /* Generic component containers */
+      body[data-page="planes"] .container { color: inherit; }
+      body[data-page="planes"] section { background: transparent; }
+      body[data-page="planes"] [class*="bg-white"],
+      body[data-page="planes"] [style*="background: #fff"],
+      body[data-page="planes"] [style*="background:#fff"],
+      body[data-page="planes"] [style*="background: white"] {
+        background: rgba(255,255,255,.03) !important;
+      }
+
+      /* Buttons / CTAs inside planes pages */
+      body[data-page="planes"] a.btn,
+      body[data-page="planes"] button.btn,
+      body[data-page="planes"] [class*="cta-btn"] {
+        background: #e7b366;
+        color: #191818;
+        border: none;
+        font-family: 'Quantico', monospace;
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 12px 22px;
+        transition: transform .18s, box-shadow .18s, background .18s;
+      }
+      body[data-page="planes"] a.btn:hover,
+      body[data-page="planes"] button.btn:hover {
+        transform: translateY(-2px);
+        background: #faf1da;
+        box-shadow: 0 12px 28px -8px rgba(231,179,102,.6);
+      }
+      body[data-page="planes"] a.btn-ghost,
+      body[data-page="planes"] button.btn-ghost {
+        background: transparent;
+        color: #e7b366;
+        border: 1.5px solid #e7b366;
+      }
+      body[data-page="planes"] a.btn-ghost:hover,
+      body[data-page="planes"] button.btn-ghost:hover {
+        background: #e7b366;
+        color: #191818;
+      }
+
+      /* ============ Plan-card specific overrides (PlanesFamilia / PlanCards) ============ */
+      /* Override the colorful "tono" palette — replace EVERY tone variant
+         with a uniform dark-gold scheme so cards match the Sandia aesthetic. */
+      body[data-page="planes"] .plan-card { --tono-color: rgba(231, 179, 102, .35) !important; }
+      body[data-page="planes"] .plan-card.tono-azul,
+      body[data-page="planes"] .plan-card.tono-oscuro,
+      body[data-page="planes"] .plan-card.tono-rojo,
+      body[data-page="planes"] .plan-card.tono-verde,
+      body[data-page="planes"] .plan-card.tono-morado,
+      body[data-page="planes"] .plan-card.tono-naranja,
+      body[data-page="planes"] .plan-card.tono-cian,
+      body[data-page="planes"] .plan-card.tono-rosa {
+        --tono-color: rgba(231, 179, 102, .35) !important;
+      }
+      body[data-page="planes"] .plan-card.popular {
+        --tono-color: #e7b366 !important;
+      }
+      body[data-page="planes"] .plan-flag {
+        background: var(--tono-color) !important;
+        opacity: .85 !important;
+      }
+      body[data-page="planes"] .plan-card,
+      body[data-page="planes"] .plan-inner {
+        background: linear-gradient(180deg, #1f1d1d 0%, #191818 100%) !important;
+        border: 1px solid rgba(231,179,102,.22) !important;
+        color: #f6f5f5 !important;
+        border-radius: 18px;
+        transition: transform .25s, border-color .25s, box-shadow .25s;
+      }
+      body[data-page="planes"] .plan-card:hover,
+      body[data-page="planes"] .plan-inner:hover {
+        transform: translateY(-4px);
+        border-color: rgba(231,179,102,.55) !important;
+        box-shadow: 0 22px 60px -28px rgba(231,179,102,.45) !important;
+      }
+      body[data-page="planes"] .plan-card.popular,
+      body[data-page="planes"] .plan-inner.popular,
+      body[data-page="planes"] .plan-card[data-popular],
+      body[data-page="planes"] .plan-inner[data-popular] {
+        border-color: #e7b366 !important;
+        box-shadow: 0 25px 70px -25px rgba(231,179,102,.45) !important;
+        background: rgba(231,179,102,.06) !important;
+      }
+
+      body[data-page="planes"] .plan-flag,
+      body[data-page="planes"] .badge-pop,
+      body[data-page="planes"] .plan-pop {
+        background: linear-gradient(135deg, #faf1da 0%, #e7b366 100%) !important;
+        color: #191818 !important;
+        font-family: 'Quantico', monospace;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      body[data-page="planes"] .plan-eyebrow,
+      body[data-page="planes"] .plan-name,
+      body[data-page="planes"] .plan-producto,
+      body[data-page="planes"] .fam-title,
+      body[data-page="planes"] .resumen-modulos-titulo {
+        color: #f6f5f5 !important;
+      }
+      body[data-page="planes"] .plan-eyebrow { color: #e7b366 !important; font-family: 'Quantico', monospace; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+      body[data-page="planes"] .plan-cur,
+      body[data-page="planes"] .plan-price-cur,
+      body[data-page="planes"] .plan-per,
+      body[data-page="planes"] .plan-price-per { color: #b2aeae !important; }
+      body[data-page="planes"] .plan-num,
+      body[data-page="planes"] .plan-price-num { color: #e7b366 !important; font-family: 'Quantico', monospace; font-weight: 700; }
+      body[data-page="planes"] .plan-price-free { color: #e7b366 !important; font-family: 'Quantico', monospace; }
+      body[data-page="planes"] .plan-desc,
+      body[data-page="planes"] .plan-empresas,
+      body[data-page="planes"] .plan-limit,
+      body[data-page="planes"] .plan-limit-nota,
+      body[data-page="planes"] .plan-impl-detalle,
+      body[data-page="planes"] .resumen-text,
+      body[data-page="planes"] .resumen-nota,
+      body[data-page="planes"] .resumen-modulos-count { color: #b2aeae !important; }
+
+      body[data-page="planes"] .plan-features li,
+      body[data-page="planes"] .resumen-incluye li,
+      body[data-page="planes"] .resumen-modulos-lista li,
+      body[data-page="planes"] .detalle-items li {
+        color: #d2cfcf !important;
+      }
+      body[data-page="planes"] .plan-features li svg,
+      body[data-page="planes"] .resumen-incluye li svg,
+      body[data-page="planes"] .detalle-items li svg {
+        color: #e7b366 !important;
+      }
+
+      /* "Incluye todo lo del Premium X" badge — high-contrast text on dark green */
+      body[data-page="planes"] .resumen-incluye {
+        background: rgba(22, 163, 74, .14) !important;
+        border: 1px solid rgba(22, 163, 74, .45) !important;
+        color: #f6f5f5 !important;
+        padding: 10px 14px;
+        border-radius: 10px;
+      }
+      body[data-page="planes"] .resumen-incluye svg {
+        color: #34d399 !important;
+        background: #16a34a !important;
+        border-radius: 4px;
+        padding: 2px;
+        flex-shrink: 0;
+      }
+      body[data-page="planes"] .resumen-incluye span,
+      body[data-page="planes"] .resumen-incluye strong {
+        color: #f6f5f5 !important;
+        font-weight: 600;
+      }
+      body[data-page="planes"] .resumen-incluye strong {
+        color: #faf1da !important;
+        font-weight: 800;
+      }
+
+      /* "+10 empresas (de X a Y)" extra pill — high-contrast cream text on dark gold */
+      body[data-page="planes"] .resumen-extra {
+        background: rgba(231, 179, 102, .14) !important;
+        border: 1px solid rgba(231, 179, 102, .35) !important;
+        color: #f6f5f5 !important;
+        padding: 8px 14px;
+        border-radius: 999px;
+      }
+      body[data-page="planes"] .resumen-extra .extra-plus {
+        background: #e7b366 !important;
+        color: #191818 !important;
+        font-weight: 800;
+        border-radius: 999px;
+        padding: 2px 8px;
+        margin-right: 6px;
+      }
+      body[data-page="planes"] .plan-impl-icono {
+        background: rgba(231,179,102,.15);
+        color: #e7b366;
+        border-radius: 999px;
+      }
+
+      /* CTA buttons inside each plan card — both outline gold by default,
+         "Adquirir" gets a subtle gold gradient on hover to feel a bit more
+         emphasized than "Ver detalles" but without screaming. */
+      body[data-page="planes"] .btn-adquirir,
+      body[data-page="planes"] .btn-detalles {
+        background: transparent !important;
+        color: #e7b366 !important;
+        border: 1.5px solid rgba(231,179,102,.55) !important;
+        font-family: 'Quantico', monospace;
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 10px 18px;
+        transition: background .25s ease, border-color .25s ease, color .25s ease, transform .2s ease, box-shadow .2s ease;
+      }
+      body[data-page="planes"] .btn-detalles:hover {
+        background: rgba(231,179,102,.10) !important;
+        border-color: #e7b366 !important;
+      }
+      body[data-page="planes"] .btn-adquirir:hover {
+        background: linear-gradient(135deg, #faf1da 0%, #e7b366 50%, #cf7927 100%) !important;
+        border-color: transparent !important;
+        color: #191818 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px -10px rgba(231,179,102,.55);
+      }
+
+      /* Family header (eyebrow + subtitle) */
+      body[data-page="planes"] .fam-head {
+        background: rgba(255,255,255,.02);
+        border: 1px solid rgba(231,179,102,.12);
+        border-radius: 16px;
+      }
+      body[data-page="planes"] .fam-head .eyebrow,
+      body[data-page="planes"] .plan-eyebrow { color: #e7b366 !important; }
+
+      /* Detail accordion */
+      body[data-page="planes"] .plan-detalles {
+        background: rgba(0,0,0,.25);
+        border-top: 1px solid rgba(231,179,102,.18);
+      }
+      body[data-page="planes"] .detalle-seccion-titulo {
+        color: #e7b366 !important;
+        font-family: 'Quantico', monospace;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      body[data-page="planes"] .detalle-icono-nuevo {
+        background: #e7b366;
+        color: #191818;
+      }
+      body[data-page="planes"] .detalle-cumulativo,
+      body[data-page="planes"] .detalle-solo-capacidad {
+        background: rgba(231,179,102,.12);
+        color: #faf1da;
+        border-left: 3px solid #e7b366;
+      }
+
+      /* Extras card */
+      body[data-page="planes"] .extras-card {
+        background: rgba(255,255,255,.03) !important;
+        border: 1px solid rgba(231,179,102,.18) !important;
+        color: #f6f5f5 !important;
+      }
+      body[data-page="planes"] .extras-encabezado,
+      body[data-page="planes"] .extras-variante {
+        color: #e7b366 !important;
+      }
+      body[data-page="planes"] .extra-box {
+        background: rgba(231,179,102,.08);
+        border: 1px solid rgba(231,179,102,.22);
+      }
+      body[data-page="planes"] .extra-plus { color: #e7b366; }
+
+      /* Tabla extra */
+      body[data-page="planes"] .tabla-scroll {
+        background: rgba(255,255,255,.02);
+        border: 1px solid rgba(231,179,102,.15);
+        border-radius: 12px;
+      }
+      body[data-page="planes"] .tabla-extra-title { color: #e7b366; font-family: 'Quantico', monospace; }
+      body[data-page="planes"] .tabla-extra-sub { color: #b2aeae; }
+      body[data-page="planes"] .tabla-vol { color: #d2cfcf; }
+
+      /* Responsive tweaks */
+      @media (max-width: 720px) {
+        body[data-page="planes"] { padding-top: 80px; }
+        body[data-page="planes"] .selector-secciones {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+        body[data-page="planes"] .plan-card,
+        body[data-page="planes"] .plan-inner { border-radius: 14px; }
+      }
+
+      /* CTA Panel at the bottom */
+      body[data-page="planes"] .cta-panel .cta-inner {
+        background: linear-gradient(135deg, #191818 0%, #3d3c3c 50%, #191818 100%) !important;
+        border: 1px solid rgba(231,179,102,.3);
+        box-shadow: 0 30px 80px -30px rgba(231,179,102,.35);
+      }
+      body[data-page="planes"] .cta-panel .cta-inner h2 { color: #f6f5f5; font-family: 'Quantico', monospace; }
+      body[data-page="planes"] .cta-panel .cta-inner p { color: #b2aeae; }
+      body[data-page="planes"] .cta-panel .cta-primary {
+        background: #e7b366;
+        color: #191818;
+        box-shadow: 0 12px 28px -10px rgba(231,179,102,.6);
+      }
+      body[data-page="planes"] .cta-panel .cta-primary:hover {
+        background: #faf1da;
+        transform: translateY(-2px);
+      }
+      main { min-height: 60vh; }
+
+      /* ===== Top pill nav (same look as Sandia pages) ===== */
+      .dgd-nav-wrap {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        max-width: calc(100% - 32px);
+        padding: 0;
+        font-family: 'Quantico', monospace;
+      }
+      .dgd-nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(25, 24, 24, .88);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        border: 1px solid rgba(231, 179, 102, .25);
+        border-radius: 999px;
+        padding: 6px 16px 6px 6px;
+        color: #f6f5f5;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: .1em;
+        box-shadow: 0 14px 40px -16px rgba(0,0,0,.5);
+      }
+      .dgd-nav-brand img { display: block; }
+      .dgd-nav-brand em { color: #e7b366; font-style: normal; }
+
+      .dgd-nav-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(25, 24, 24, .88);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        border: 1px solid rgba(231, 179, 102, .25);
+        border-radius: 999px;
+        padding: 6px;
+        box-shadow: 0 14px 40px -16px rgba(0,0,0,.5);
+      }
+      .dgd-nav-pill {
+        color: #d2cfcf;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 999px;
+        transition: color .18s, background .18s;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+      .dgd-nav-pill:hover {
+        color: #e7b366;
+        background: rgba(231, 179, 102, .10);
+      }
+      .dgd-nav-pill.is-active {
+        color: #191818;
+        background: #e7b366;
+      }
+      .dgd-nav-pill--accent {
+        color: #e7b366;
+        border: 1.5px solid #e7b366;
+        background: transparent;
+      }
+      .dgd-nav-pill--accent.is-active {
+        color: #191818;
+        background: #e7b366;
+      }
+      .dgd-nav-pill--accent:hover {
+        color: #191818;
+        background: #e7b366;
+      }
+      .dgd-nav-lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        margin-left: 6px;
+        background: #191818;
+        border: 1px solid rgba(231, 179, 102, .35);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      .dgd-nav-lang-current {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e7b366;
+        color: #191818;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .14em;
+      }
+      .dgd-nav-lang-other {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        color: #f6f5f5;
+        text-decoration: none;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        transition: color .15s;
+      }
+      .dgd-nav-lang-other:hover { color: #e7b366; }
+
+      .dgd-nav-burger {
+        display: none;
+        width: 44px; height: 44px;
+        border-radius: 999px;
+        background: rgba(25, 24, 24, .88);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(231, 179, 102, .25);
+        cursor: pointer;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .dgd-nav-burger span {
+        display: block;
+        width: 18px; height: 2px;
+        background: #e7b366;
+        transition: transform .2s, opacity .2s;
+      }
+      .dgd-nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .dgd-nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .dgd-nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+      .dgd-nav-mobile {
+        position: fixed;
+        top: 76px;
+        right: 16px;
+        left: 16px;
+        z-index: 1000;
+        background: rgba(25, 24, 24, .96);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(231, 179, 102, .25);
+        border-radius: 18px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        box-shadow: 0 30px 70px -20px rgba(0,0,0,.6);
+      }
+      .dgd-nav-mobile a {
+        color: #d2cfcf;
+        text-decoration: none;
+        font-family: 'Quantico', monospace;
+        font-size: 13px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        font-weight: 700;
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+      .dgd-nav-mobile a:hover { background: rgba(231, 179, 102, .12); color: #e7b366; }
+      .dgd-nav-mobile a.dgd-nav-pill--accent { text-align: center; margin-top: 4px; }
+      .dgd-nav-mobile a.dgd-nav-lang-other {
+        color: #f6f5f5;
+        border-top: 1px solid rgba(231, 179, 102, .25);
+        margin-top: 6px;
+        padding-top: 14px;
+        border-radius: 0;
+      }
+
+      @media (max-width: 1200px) {
+        .dgd-nav-pill { font-size: 10.5px; padding: 7px 11px; letter-spacing: .1em; }
+      }
+      @media (max-width: 980px) {
+        .dgd-nav-wrap { left: auto; right: 16px; transform: none; }
+        .dgd-nav-brand { padding: 4px 12px 4px 4px; }
+        .dgd-nav-brand span { display: none; }
+      }
+      @media (max-width: 820px) {
+        .dgd-nav-row { display: none; }
+        .dgd-nav-burger { display: inline-flex; }
+      }
+      @media (min-width: 821px) {
+        .dgd-nav-mobile { display: none !important; }
+      }
+
+      /* ===== Footer ===== */
+      .dgd-foot {
+        margin-top: 80px;
+        background: #041A2E;
+        color: #cfd8e3;
+        padding: 48px 24px 28px;
+      }
+      .dgd-foot-inner {
+        max-width: 1200px; margin: 0 auto;
+        display: grid; grid-template-columns: 1.2fr 2fr; gap: 32px;
+      }
+      .dgd-foot-brand {
+        display: flex; align-items: flex-start; gap: 14px;
+      }
+      .dgd-foot-brand strong { color: #fff; font-size: 16px; }
+      .dgd-foot-brand p { font-size: 13px; margin-top: 4px; color: #94a3b8; max-width: 280px; }
+      .dgd-foot-cols {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      }
+      .dgd-foot-cols h4 {
+        color: #e7b366; font-size: 12px; letter-spacing: .12em;
+        text-transform: uppercase; margin-bottom: 10px; font-weight: 700;
+      }
+      .dgd-foot-cols a {
+        display: block; color: #cfd8e3; text-decoration: none;
+        font-size: 13px; line-height: 1.9;
+      }
+      .dgd-foot-cols a:hover { color: #e7b366; }
+      .dgd-foot-bottom {
+        max-width: 1200px; margin: 32px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,.08);
+        color: #64748b; font-size: 12px;
+      }
+      @media (max-width: 820px) {
+        .dgd-foot-inner { grid-template-columns: 1fr; gap: 24px; }
+        .dgd-foot-cols { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 500px) {
+        .dgd-foot-cols { grid-template-columns: 1fr; }
+      }
+    </style>
+
+    <script is:inline>
+      (function () {
+        function init() {
+          var b = document.querySelector('.dgd-nav-burger');
+          var m = document.getElementById('dgd-nav-mobile');
+          if (!b || !m) return;
+          b.addEventListener('click', function () {
+            var open = b.getAttribute('aria-expanded') === 'true';
+            b.setAttribute('aria-expanded', String(!open));
+            m.hidden = open;
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+  </body>
+</html>

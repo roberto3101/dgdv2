@@ -1,0 +1,88 @@
+---
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  ctaPrimario: string;
+  hrefPrimario: string;
+  ctaSecundario?: string;
+  hrefSecundario?: string;
+}
+const { titulo, descripcion, ctaPrimario, hrefPrimario, ctaSecundario, hrefSecundario } = Astro.props;
+---
+<section class="cta-panel">
+  <div class="container cta-inner">
+    <h2>{titulo}</h2>
+    {descripcion && <p>{descripcion}</p>}
+    <div class="cta-actions">
+      <a href={hrefPrimario} class="cta-btn cta-primary">{ctaPrimario}</a>
+      {ctaSecundario && hrefSecundario && (
+        <a href={hrefSecundario} class="cta-btn cta-secondary">{ctaSecundario}</a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-panel {
+    margin: 64px auto 32px;
+    padding: 0 24px;
+  }
+  .cta-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #041A2E 0%, #072540 50%, #0E3A5F 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 56px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px -20px rgba(4, 26, 46, .4);
+  }
+  .cta-inner h2 {
+    color: #fff;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .cta-inner p {
+    margin: 14px auto 28px;
+    max-width: 580px;
+    color: #cfd8e3;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .cta-actions {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .cta-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform .18s, box-shadow .18s, background .18s, color .18s;
+  }
+  .cta-primary {
+    background: #D4AF37;
+    color: #0A1628;
+    box-shadow: 0 10px 30px -10px rgba(212, 175, 55, .6);
+  }
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px -10px rgba(212, 175, 55, .8);
+  }
+  .cta-secondary {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, .35);
+  }
+  .cta-secondary:hover {
+    background: rgba(255, 255, 255, .08);
+    border-color: #D4AF37;
+    color: #D4AF37;
+  }
+  @media (max-width: 600px) {
+    .cta-inner { padding: 40px 24px; }
+  }
+</style>

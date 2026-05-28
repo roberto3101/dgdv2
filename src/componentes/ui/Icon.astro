@@ -1,0 +1,69 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+  stroke?: number;
+  class?: string;
+}
+const { name, size = 24, class: cls = '' } = Astro.props;
+
+// Map icon name to PNG file in public/imagenes/iconos/.
+// Items not in the map fall back to a generic box icon.
+const PNG_ICONS: Record<string, string> = {
+  calc:     '/imagenes/iconos/dgd-icon-calc.webp',
+  shop:     '/imagenes/iconos/dgd-icon-shop.webp',
+  zap:      '/imagenes/iconos/dgd-icon-zap.webp',
+  utensils: '/imagenes/iconos/dgd-icon-utensils.webp',
+  send:     '/imagenes/iconos/dgd-icon-send.webp',
+  receipt:  '/imagenes/iconos/dgd-icon-receipt.webp',
+  check:    '/imagenes/iconos/dgd-icon-check.webp',
+  x:        '/imagenes/iconos/dgd-icon-x.webp',
+  box:      '/imagenes/iconos/dgd-icon-box.webp',
+};
+
+// SVG fallbacks for any icon not in the PNG map (sync, star, shield, arrow).
+const SVG_FALLBACKS: Record<string, string> = {
+  sync: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+};
+
+const pngSrc = PNG_ICONS[name];
+const svgPath = SVG_FALLBACKS[name] || SVG_FALLBACKS.arrow;
+---
+{pngSrc ? (
+  <img
+    src={pngSrc}
+    width={size}
+    height={size}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    class={`dgd-png-icon ${cls}`}
+    aria-hidden="true"
+  />
+) : (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class={cls}
+    aria-hidden="true"
+    set:html={svgPath}
+  />
+)}
+
+<style>
+  .dgd-png-icon {
+    display: inline-block;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+</style>

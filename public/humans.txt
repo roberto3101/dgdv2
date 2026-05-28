@@ -1,0 +1,23 @@
+/* TEAM */
+
+  Company: DGD Enterprise S.A.C.
+  Role: Partner oficial autorizado de Codeplex Software en Perú
+  Site: https://dgd-enterprise.pe
+  Contact: contacto@dgd-enterprise.pe
+  Location: Av. La Encalada 1257, of. 802, Santiago de Surco, Lima 15023, Perú
+  Phone: +51 1 748 9999
+
+/* THANKS */
+
+  Codeplex Software — software empresarial de origen
+  Cliente PYMEs peruanas que confían en DGD para su digitalización
+
+/* SITE */
+
+  Last update: 2026/05/23
+  Languages: Español (es-PE), English (en-US)
+  Doctype: HTML5
+  IDE: VS Code · Cursor
+  Standards: HTML5, CSS3, ES2022, glTF 2.0, WebGL 2.0
+  Stack: Astro 5, Tailwind CSS 4, React Three Fiber, Three.js
+  Hosting: Static (CDN-deployed)

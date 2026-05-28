@@ -1,0 +1,1039 @@
+{
+  "eyebrow": "Official Codeplex pricing",
+  "titulo": "Official plans & pricing",
+  "descripcion": "Codeplex Software official price list. Prices include VAT. Updates included.",
+  "ctaCotizar": "Quote implementation",
+  "ctaConsulta": "Talk to a consultant",
+  "ctaAdquirir": "Get started",
+  "ctaDetalles": "See details",
+  "ctaOcultarDetalles": "Hide details",
+  "monedaMes": "S/ {n} /mo",
+  "monedaUnico": "S/ {n} one-time",
+  "gratuito": "Free",
+  "incluyeIgv": "Prices incl. VAT",
+  "incluyeActualizaciones": "Updates included",
+  "popularBadge": "MOST POPULAR",
+  "verBrochure": "Sectors: Hardware stores · Pharmacies · Bodegas · Minimarkets · Construction · Factories",
+  "etiquetaIncluyeTodo": "Includes everything from",
+  "etiquetaModulosIncluidos": "Modules included",
+  "etiquetaNuevosModulos": "New modules vs previous plan",
+  "etiquetaSoloCapacidad": "Same features as previous plan, more capacity",
+  "etiquetaPlanBase": "Base plan",
+  "modulosIncluidos": "Modules included in this plan",
+  "familias": [
+    {
+      "slug": "contaplex",
+      "name": "Contaplex",
+      "subtitulo": "Accounting management",
+      "icon": "calc",
+      "variantes": [
+        {
+          "slug": "gratuito",
+          "name": "Free Plan",
+          "modo": "single",
+          "tiers": [
+            {
+              "key": "gratuito",
+              "name": "Free",
+              "price": "0",
+              "priceLabel": "Free",
+              "esBase": true,
+              "empresas": "1 company",
+              "comprobantes": "Up to 20k sales receipts/company",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Chart of accounts per company",
+                    "Cash & bank accounts",
+                    "Automatic exchange rate",
+                    "Taxes"
+                  ]
+                },
+                {
+                  "title": "Processes (import from Excel)",
+                  "items": [
+                    "Accounting voucher",
+                    "Purchase records",
+                    "Sales records",
+                    "Cash & bank records",
+                    "Generate Journal",
+                    "Migrate data from Gestionplex (purchases & sales)",
+                    "Automatic cash close (collections & payments)",
+                    "PLE - SIRE",
+                    "PLE - SIRE validation"
+                  ]
+                },
+                {
+                  "title": "Books",
+                  "items": [
+                    "Purchases",
+                    "Sales",
+                    "Cash & Banks",
+                    "Journal",
+                    "General Ledger",
+                    "Trial Balance"
+                  ]
+                },
+                {
+                  "title": "Security",
+                  "items": [
+                    "User control (unlimited users)",
+                    "Password changes (reset & email recovery)",
+                    "Parameterization"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "independientes",
+          "name": "Independents",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basic",
+              "name": "Basic",
+              "price": "50",
+              "esBase": true,
+              "empresas": "Up to 5 companies",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Company creation",
+                    "Chart of accounts per company",
+                    "Cash & bank accounts",
+                    "Automatic exchange rate",
+                    "Taxes"
+                  ]
+                },
+                {
+                  "title": "Processes (import from Excel)",
+                  "items": [
+                    "Accounting voucher",
+                    "Purchase records",
+                    "Sales records (up to 20k receipts/company)",
+                    "Cash & bank records",
+                    "Generate Journal",
+                    "Generates accounting entries from Gestionplex to Contaplex (purchases, sales, cash, dispatch, finished goods)",
+                    "PLE - SIRE",
+                    "PLE - SIRE validation",
+                    "Settlements",
+                    "Opening balances (accounts payable & receivable)"
+                  ]
+                },
+                {
+                  "title": "Books",
+                  "items": [
+                    "Purchases",
+                    "Sales",
+                    "Cash & Banks",
+                    "Journal",
+                    "General Ledger",
+                    "Trial Balance",
+                    "Balance Sheet",
+                    "Income Statement by Function and Nature"
+                  ]
+                },
+                {
+                  "title": "Reports",
+                  "items": [
+                    "Annual account query",
+                    "Monthly account balance",
+                    "Query by account",
+                    "Monthly purchases",
+                    "Accounts receivable (summary & detail)",
+                    "Accounts payable (summary & detail)",
+                    "DAOT",
+                    "Accounting annexes"
+                  ]
+                },
+                {
+                  "title": "Security",
+                  "items": [
+                    "User control (unlimited users)",
+                    "Password changes (reset & email recovery)",
+                    "Parameterization"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "standar",
+              "name": "Standard",
+              "price": "100",
+              "anteriorKey": "basic",
+              "anteriorNombre": "Basic",
+              "empresas": "Up to 15 companies",
+              "soloCapacidad": true,
+              "capacidadExtra": "+10 companies (from 5 to 15)"
+            },
+            {
+              "key": "premium1",
+              "name": "Premium 1",
+              "price": "150",
+              "popular": true,
+              "anteriorKey": "standar",
+              "anteriorNombre": "Standard",
+              "empresas": "Up to 25 companies",
+              "capacidadExtra": "+10 companies (from 15 to 25)",
+              "agrega": [
+                {
+                  "title": "Setup (new)",
+                  "items": [
+                    "Fixed asset creation",
+                    "Cost center recording"
+                  ]
+                },
+                {
+                  "title": "Processes (new)",
+                  "items": [
+                    "Bill records",
+                    "Exchange rate difference entries",
+                    "Offsets"
+                  ]
+                },
+                {
+                  "title": "Books (new)",
+                  "items": [
+                    "Fixed Assets"
+                  ]
+                },
+                {
+                  "title": "Reports (new)",
+                  "items": [
+                    "Income tax determination",
+                    "Settlements"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "premium2",
+              "name": "Premium 2",
+              "price": "200",
+              "anteriorKey": "premium1",
+              "anteriorNombre": "Premium 1",
+              "empresas": "Up to 35 companies",
+              "soloCapacidad": true,
+              "capacidadExtra": "+10 companies (from 25 to 35)"
+            },
+            {
+              "key": "premium3",
+              "name": "Premium 3",
+              "price": "250",
+              "anteriorKey": "premium2",
+              "anteriorNombre": "Premium 2",
+              "empresas": "Up to 45 companies",
+              "soloCapacidad": true,
+              "capacidadExtra": "+10 companies (from 35 to 45)"
+            },
+            {
+              "key": "gold",
+              "name": "Gold",
+              "price": "300",
+              "anteriorKey": "premium3",
+              "anteriorNombre": "Premium 3",
+              "empresas": "Up to 55 companies",
+              "capacidadExtra": "+10 companies (from 45 to 55)",
+              "agrega": [
+                {
+                  "title": "Books (new)",
+                  "items": [
+                    "Cash Flow Statement",
+                    "Statement of Changes in Equity",
+                    "Withholdings Book"
+                  ]
+                }
+              ]
+            }
+          ],
+          "tablaVolumen": {
+            "titulo": "Volume plans — Contaplex price table",
+            "headers": [
+              "Companies (up to)",
+              "Plan S/.",
+              "Name"
+            ],
+            "rows": [
+              ["100", "350.00", "Gold 1"],
+              ["150", "400.00", "Gold 1"],
+              ["200", "450.00", "Gold 3"],
+              ["250", "500.00", "Gold 4"],
+              ["300", "550.00", "Gold 5"],
+              ["350", "600.00", "Gold 6"],
+              ["400", "650.00", "Gold 7"],
+              ["450", "700.00", "Gold 8"],
+              ["500", "750.00", "Gold 9"],
+              ["550", "800.00", "Gold 10"],
+              ["600", "850.00", "Gold 11"],
+              ["650", "900.00", "Gold 12"],
+              ["700", "950.00", "Gold 13"]
+            ]
+          }
+        },
+        {
+          "slug": "empresarial",
+          "name": "Enterprise",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basic",
+              "name": "Basic",
+              "price": "150",
+              "esBase": true,
+              "empresas": "1 company",
+              "comprobantes": "Up to 50k receipts/month",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Company creation",
+                    "Chart of accounts per company",
+                    "Cash & bank accounts",
+                    "Automatic exchange rate",
+                    "Taxes",
+                    "Fixed asset creation",
+                    "Cost center recording"
+                  ]
+                },
+                {
+                  "title": "Processes (import from Excel)",
+                  "items": [
+                    "Accounting voucher",
+                    "Purchase records",
+                    "Sales records",
+                    "Cash & bank records",
+                    "Bill records",
+                    "Generate Journal",
+                    "Generates accounting entries from Gestionplex to Contaplex (purchases, sales, cash, dispatch, finished goods)",
+                    "PLE",
+                    "PLE validation",
+                    "Settlements",
+                    "Opening balances (accounts payable & receivable)",
+                    "Exchange rate difference entries",
+                    "Offsets"
+                  ]
+                },
+                {
+                  "title": "Books",
+                  "items": [
+                    "Purchases",
+                    "Sales",
+                    "Cash & Banks",
+                    "Journal",
+                    "General Ledger",
+                    "Trial Balance",
+                    "Balance Sheet",
+                    "Income Statement by Function and Nature",
+                    "Cash Flow Statement",
+                    "Statement of Changes in Equity",
+                    "Fixed Assets",
+                    "Withholdings Book"
+                  ]
+                },
+                {
+                  "title": "Reports",
+                  "items": [
+                    "Annual account query",
+                    "Monthly account balance",
+                    "Query by account",
+                    "Monthly purchases",
+                    "Accounts receivable (summary & detail)",
+                    "Accounts payable (summary & detail)",
+                    "DAOT",
+                    "Accounting annexes",
+                    "Income tax determination",
+                    "Settlements",
+                    "VAT settlement",
+                    "Tax settlement"
+                  ]
+                },
+                {
+                  "title": "Security",
+                  "items": [
+                    "User control (unlimited users)",
+                    "Password changes (reset & email recovery)",
+                    "Parameterization"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "gold",
+              "name": "Gold",
+              "price": "300",
+              "popular": true,
+              "anteriorKey": "basic",
+              "anteriorNombre": "Basic",
+              "empresas": "1 company",
+              "comprobantes": "Up to 100k receipts/month",
+              "comprobantesExtra": "+50k receipts/month (from 50k to 100k)",
+              "agrega": [
+                {
+                  "title": "Mobile Manager App (new)",
+                  "items": [
+                    "Income & expense summary",
+                    "Bank balance",
+                    "Accounts receivable (detail & summary)",
+                    "Accounts payable (detail & summary)",
+                    "Cash Flow"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gestionplex",
+      "name": "Gestionplex",
+      "subtitulo": "Business logistics software",
+      "icon": "box",
+      "variantes": [
+        {
+          "slug": "comercial",
+          "name": "Commercial",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "p100",
+              "name": "Commercial 100",
+              "price": "100",
+              "esBase": true,
+              "sucursales": "1 branch",
+              "sucursalesNota": "+S/.50 per additional branch",
+              "comprobantes": "Unlimited receipts",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Receipts with your company logo and details",
+                    "Printing in A4, A45, 80mm, 57mm",
+                    "Product import with multiple presentations",
+                    "Price import",
+                    "Salespeople records",
+                    "Inventory import"
+                  ]
+                },
+                {
+                  "title": "Sales",
+                  "items": [
+                    "Quotes",
+                    "Sales Orders",
+                    "Normal sales, POS and barcode",
+                    "Warehouse outflows",
+                    "Customer & carrier waybills",
+                    "Receipts query panel",
+                    "Automatic SUNAT submission",
+                    "Automatic XML, PDF, CDR delivery to customers via Email or WhatsApp",
+                    "SUNAT digital certificate",
+                    "Web, Android, iOS",
+                    "FREE Accounting System (Basic version)",
+                    "Unlimited users"
+                  ]
+                },
+                {
+                  "title": "Inventory",
+                  "items": [
+                    "Physical and valued inventory records",
+                    "Inventory import from Excel"
+                  ]
+                },
+                {
+                  "title": "Reports",
+                  "items": [
+                    "Detailed and summary physical kardex",
+                    "Detailed and summary valued kardex",
+                    "Sales by salesperson",
+                    "Sales utilities by document, month",
+                    "Sales and utilities charts",
+                    "Stock by laboratory",
+                    "Product ranking in units and soles, by branch",
+                    "Commissions",
+                    "Bank reconciliation",
+                    "Warehouse in/out report",
+                    "Stock replenishment"
+                  ]
+                },
+                {
+                  "title": "Support",
+                  "items": [
+                    "Video tutorials",
+                    "Personalized advice",
+                    "Personalized support",
+                    "Support via WhatsApp, Tickets and Email"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p150",
+              "name": "Commercial 150",
+              "price": "150",
+              "anteriorKey": "p100",
+              "anteriorNombre": "Commercial 100",
+              "sucursales": "2 branches",
+              "sucursalesNota": "+S/.50 per additional branch",
+              "sucursalesExtra": "+1 branch included (from 1 to 2)",
+              "comprobantes": "Unlimited receipts",
+              "agrega": [
+                {
+                  "title": "Transfers (new)",
+                  "items": [
+                    "Merchandise request",
+                    "Merchandise dispatch",
+                    "Merchandise income record"
+                  ]
+                },
+                {
+                  "title": "Treasury (new)",
+                  "items": [
+                    "Cash and bank accounts creation",
+                    "Cash open/close by shift and branch",
+                    "Invoicing and sales by shifts",
+                    "Personnel payroll payment record",
+                    "Money transfer between cash and banks",
+                    "Income/expense records without receipts (classified)",
+                    "Upload of payment receipts (JPG, PDF, DOC)",
+                    "Accounts receivable and accounts payable"
+                  ]
+                },
+                {
+                  "title": "Reports (new)",
+                  "items": [
+                    "Detailed cash report",
+                    "Summary cash report",
+                    "Analytical cash report"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p200",
+              "name": "Commercial 200",
+              "price": "200",
+              "popular": true,
+              "anteriorKey": "p150",
+              "anteriorNombre": "Commercial 150",
+              "sucursales": "2 branches",
+              "sucursalesNota": "+S/.50 per additional branch",
+              "comprobantes": "Unlimited receipts",
+              "agrega": [
+                {
+                  "title": "Current Accounts (new)",
+                  "items": [
+                    "Customer opening balances (pending invoices)",
+                    "Supplier opening balances (pending invoices)",
+                    "Auxiliary opening balances (pending accounts)",
+                    "Detail and summary of customer receivables (historical, pending, collected)",
+                    "Detail and summary of supplier payables (historical, pending, paid)",
+                    "Detail and summary of auxiliary accounts (historical, pending, settled)"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p300",
+              "name": "Commercial 300",
+              "price": "300",
+              "anteriorKey": "p200",
+              "anteriorNombre": "Commercial 200",
+              "sucursales": "2 branches",
+              "sucursalesNota": "+S/.50 per additional branch",
+              "comprobantes": "Unlimited receipts",
+              "agrega": [
+                {
+                  "title": "Advanced Purchases (new)",
+                  "items": [
+                    "Requirements",
+                    "Requirement approval",
+                    "Quotes",
+                    "Purchase orders",
+                    "Supplier waybills",
+                    "Purchase invoices"
+                  ]
+                },
+                {
+                  "title": "Production (new)",
+                  "items": [
+                    "Dispatch to production / own consumption",
+                    "Finished products income",
+                    "Accounting entries per process",
+                    "Cost center control"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "p450",
+              "name": "Commercial 450",
+              "price": "450",
+              "anteriorKey": "p300",
+              "anteriorNombre": "Commercial 300",
+              "sucursales": "2 branches",
+              "sucursalesNota": "+S/.50 per additional branch",
+              "comprobantes": "Unlimited receipts",
+              "agrega": [
+                {
+                  "title": "Cost centers (new)",
+                  "items": [
+                    "Cost center creation",
+                    "Purchase records with cost center",
+                    "Cash & bank records with cost center",
+                    "Production and consumption dispatch records by cost center",
+                    "Cost center report (summary and detail)",
+                    "Cost center export to Excel"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "grifo",
+          "name": "Gas station",
+          "modo": "single",
+          "implementacion": "Gas station module implementation and configuration (adaptation according to work flow, personal domain, report customization — prior analysis). S/ 3,000.00 one-time initial payment.",
+          "tiers": [
+            {
+              "key": "grifo",
+              "name": "Gas station",
+              "price": "350",
+              "esBase": true,
+              "sucursales": "1 branch",
+              "sucursalesNota": "+S/.150 per additional branch",
+              "comprobantes": "Unlimited receipts",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Receipts with your company logo and details",
+                    "Printing in A4, A45, 80mm, 57mm",
+                    "Product import with multiple presentations",
+                    "Price import",
+                    "Salespeople records",
+                    "Inventory import"
+                  ]
+                },
+                {
+                  "title": "Purchases",
+                  "items": [
+                    "Requirements",
+                    "Requirement approval",
+                    "Quotes",
+                    "Purchase orders",
+                    "Supplier waybills",
+                    "Purchase invoices"
+                  ]
+                },
+                {
+                  "title": "Sales",
+                  "items": [
+                    "Quotes",
+                    "Sales Orders",
+                    "Normal sales, POS and barcode",
+                    "Warehouse outflows",
+                    "Customer & carrier waybills",
+                    "Receipts query panel",
+                    "Automatic SUNAT submission",
+                    "Automatic XML, PDF, CDR delivery to customers via Email or WhatsApp",
+                    "SUNAT digital certificate",
+                    "Web, Android, iOS",
+                    "FREE Accounting System (limited version)",
+                    "Unlimited users"
+                  ]
+                },
+                {
+                  "title": "Inventory",
+                  "items": [
+                    "Physical and valued inventory records",
+                    "Inventory import from Excel"
+                  ]
+                },
+                {
+                  "title": "Transfers",
+                  "items": [
+                    "Merchandise request",
+                    "Merchandise dispatch",
+                    "Merchandise income record"
+                  ]
+                },
+                {
+                  "title": "Treasury",
+                  "items": [
+                    "Cash and bank accounts creation",
+                    "Cash open/close by shift and branch",
+                    "Invoicing and sales by shifts",
+                    "Personnel payroll payment record",
+                    "Money transfer between cash and banks",
+                    "Income/expense records without receipts (classified)",
+                    "Upload of payment receipts (JPG, PDF, DOC)",
+                    "Accounts receivable",
+                    "Accounts payable"
+                  ]
+                },
+                {
+                  "title": "Reports",
+                  "items": [
+                    "Detailed and summary physical kardex",
+                    "Detailed and summary valued kardex",
+                    "Sales by salesperson",
+                    "Sales utilities by document, month",
+                    "Sales and utilities charts",
+                    "Stock by laboratory",
+                    "Product ranking in units and soles, by branch",
+                    "Commissions",
+                    "Bank reconciliation",
+                    "Warehouse in/out report",
+                    "Stock replenishment",
+                    "Detailed cash report",
+                    "Summary cash report",
+                    "Analytical cash report"
+                  ]
+                },
+                {
+                  "title": "Current Accounts",
+                  "items": [
+                    "Customer opening balances",
+                    "Supplier opening balances",
+                    "Auxiliary opening balances",
+                    "Detail and summary of customer receivables",
+                    "Detail and summary of supplier payables",
+                    "Detail and summary of auxiliary accounts"
+                  ]
+                },
+                {
+                  "title": "Production",
+                  "items": [
+                    "Dispatch to production / own consumption",
+                    "Finished products income",
+                    "Accounting entries per process",
+                    "Cost center control"
+                  ]
+                },
+                {
+                  "title": "Gas Station Module",
+                  "items": [
+                    "Islands, hoses and pumps creation",
+                    "Fuel configuration by islands, hoses and pumps",
+                    "Customer records for gift ticket emission (on Invoices and Receipts, on credit vouchers or end of month via redemptions)",
+                    "Session start/end",
+                    "Shift open by island excluding already opened islands",
+                    "Fuel sales with Invoices, Receipts and credit vouchers",
+                    "Customer lookup by license plate",
+                    "Sales by gallons or soles",
+                    "Payment records with multiple payment methods (Visa, Yape, Plin, etc.)",
+                    "Gift ticket print after receipt emission (per prior customer config)",
+                    "Counter record: shift open/close registering pump readings",
+                    "Credit voucher settlement (generates invoices from vouchers, emits Serafín gift tickets, registers non-invoiced outflows and prints outflow voucher)",
+                    "Cash records (registers cash delivered and prints voucher)",
+                    "Gift ticket: view, reprint and generate new ones from one or multiple receipts",
+                    "Ticket redemption: register tickets redeemed per day",
+                    "Reports: daily sales in cash and deposits, credit vouchers and invoices, exportable to Excel",
+                    "User control: permissions and security levels",
+                    "Distribute voucher gallons across multiple tax IDs of the same customer",
+                    "Customer with multiple tax IDs",
+                    "Accounts receivable reports by customer and by tax ID",
+                    "Waybill emission with SCOP code",
+                    "Redeemed receipts without reference to the originating voucher"
+                  ]
+                },
+                {
+                  "title": "Support",
+                  "items": [
+                    "Video tutorials",
+                    "Personalized advice",
+                    "Personalized support",
+                    "Support via WhatsApp, Tickets and Email"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "restaurantes",
+          "name": "Restaurants",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basico",
+              "name": "Basic",
+              "price": "150",
+              "esBase": true,
+              "sucursales": "Up to 2 branches",
+              "comprobantes": "Unlimited receipts",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Receipts with your company logo and details",
+                    "Printing in A4, A45, 80mm, 57mm",
+                    "Product import with multiple presentations",
+                    "Price import",
+                    "Salespeople records",
+                    "Inventory import"
+                  ]
+                },
+                {
+                  "title": "Fast food sales",
+                  "items": [
+                    "POS sales",
+                    "Receipts query panel",
+                    "Automatic SUNAT submission",
+                    "Automatic XML, PDF, CDR delivery to customers via Email and WhatsApp",
+                    "Digital certificate",
+                    "Web, Android, iOS",
+                    "FREE Accounting System (Basic version)"
+                  ]
+                },
+                {
+                  "title": "Restaurant sales",
+                  "items": [
+                    "Dining rooms and tables creation",
+                    "Order records",
+                    "Order ticket printing",
+                    "Order status in kitchen (in progress and ready)",
+                    "Pre-bill emission",
+                    "Cash collection and receipt emission",
+                    "Delivery control"
+                  ]
+                },
+                {
+                  "title": "Treasury",
+                  "items": [
+                    "Cash and bank accounts creation",
+                    "Cash open/close by shift and branch",
+                    "Pending settlements record",
+                    "Money transfer between cash and banks",
+                    "Records and classification of expenses without receipts",
+                    "Upload of payment receipts (JPG, PDF, DOC)",
+                    "Cash reconciliation report (detailed and summary)"
+                  ]
+                },
+                {
+                  "title": "Support",
+                  "items": [
+                    "Video tutorials",
+                    "Personalized advice",
+                    "Personalized support",
+                    "Support via WhatsApp, Tickets and Email"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "gold",
+              "name": "Gold",
+              "price": "300",
+              "popular": true,
+              "anteriorKey": "basico",
+              "anteriorNombre": "Basic",
+              "sucursales": "Up to 3 branches",
+              "sucursalesExtra": "+1 branch included (from 2 to 3)",
+              "comprobantes": "Unlimited receipts",
+              "soloCapacidad": true
+            }
+          ]
+        },
+        {
+          "slug": "transporte",
+          "name": "Transport",
+          "modo": "single",
+          "tiers": [
+            {
+              "key": "transporte",
+              "name": "Transport",
+              "price": "150",
+              "esBase": true,
+              "sucursales": "Up to 3 sites or 3 carriers",
+              "comprobantes": "Unlimited receipts",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Receipts with your company logo and details",
+                    "Printing in A4, A45, 80mm, 57mm",
+                    "Product import with multiple presentations",
+                    "Price import",
+                    "Salespeople records",
+                    "Inventory import"
+                  ]
+                },
+                {
+                  "title": "Waybills",
+                  "items": [
+                    "Shipper",
+                    "Carrier"
+                  ]
+                },
+                {
+                  "title": "Purchases",
+                  "items": [
+                    "Purchase records with settlement number per driver indicating expenses during each trip"
+                  ]
+                },
+                {
+                  "title": "Sales",
+                  "items": [
+                    "Quotes",
+                    "Sales records by settlement number",
+                    "Waybills, shipper and carrier",
+                    "Receipts query panel",
+                    "Automatic SUNAT submission",
+                    "Automatic XML, PDF, CDR delivery to customers via Email or WhatsApp",
+                    "SUNAT digital certificate",
+                    "Web, Android, iOS",
+                    "FREE Accounting System (Basic version)",
+                    "Unlimited users"
+                  ]
+                },
+                {
+                  "title": "Carriers",
+                  "items": [
+                    "Unit maintainers to edit any data or driver",
+                    "Up to 3 sites or 3 carriers so waybills don't mix",
+                    "Multiple carrier waybill redemption with one invoice",
+                    "Print of transfer data and payer data inside the carrier waybill",
+                    "Scheduled trips and route creation records"
+                  ]
+                },
+                {
+                  "title": "Treasury",
+                  "items": [
+                    "Cash and bank accounts creation",
+                    "Settlement number records with cash delivered to the driver for trip expenses",
+                    "Records of expenses without support made by drivers",
+                    "Settlement report: cash delivered, cash settled with and without invoices, invoices issued for the service and trip profit"
+                  ]
+                },
+                {
+                  "title": "Support",
+                  "items": [
+                    "Video tutorials",
+                    "Personalized advice",
+                    "Personalized support",
+                    "Support via WhatsApp, Tickets and Email"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "facturacion-electronica",
+      "name": "E-Invoicing",
+      "subtitulo": "Business software for your company",
+      "icon": "receipt",
+      "variantes": [
+        {
+          "slug": "facturacion",
+          "name": "Monthly plans",
+          "modo": "cumulativo",
+          "tiers": [
+            {
+              "key": "basic",
+              "name": "Basic Plan",
+              "price": "50",
+              "esBase": true,
+              "sucursales": "1 branch or warehouse",
+              "comprobantes": "Up to 2,000 receipts/month",
+              "secciones": [
+                {
+                  "title": "Setup",
+                  "items": [
+                    "Receipts with your company logo and details",
+                    "Printing in A4, A45, 80mm, 57mm",
+                    "Product import with multiple presentations",
+                    "Price import"
+                  ]
+                },
+                {
+                  "title": "Sales",
+                  "items": [
+                    "Normal sales, POS and barcode",
+                    "Customer & carrier waybills",
+                    "Receipts query panel",
+                    "Automatic SUNAT submission",
+                    "Automatic XML, PDF, CDR delivery to customers via Email or WhatsApp",
+                    "SUNAT digital certificate",
+                    "Web, Android, iOS",
+                    "FREE Accounting System (Basic version)",
+                    "Unlimited users"
+                  ]
+                },
+                {
+                  "title": "Support",
+                  "items": [
+                    "Video tutorials",
+                    "Personalized advice",
+                    "Personalized support",
+                    "Support via WhatsApp, Tickets and Email"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "premium",
+              "name": "Premium Plan",
+              "price": "150",
+              "popular": true,
+              "anteriorKey": "basic",
+              "anteriorNombre": "Basic Plan",
+              "sucursales": "3 branches or warehouses",
+              "sucursalesExtra": "+2 branches included (from 1 to 3)",
+              "comprobantes": "Up to 2,000 receipts/month",
+              "soloCapacidad": true
+            },
+            {
+              "key": "gold",
+              "name": "Gold Plan",
+              "price": "200",
+              "anteriorKey": "premium",
+              "anteriorNombre": "Premium Plan",
+              "sucursales": "4 branches or warehouses",
+              "sucursalesExtra": "+1 branch included (from 3 to 4)",
+              "comprobantes": "Up to 2,000 receipts/month",
+              "soloCapacidad": true
+            }
+          ],
+          "extras": {
+            "titulo": "Additional Plan — when exceeding 2,000 receipts",
+            "subtitulo": "Costs per additional package of electronic receipts",
+            "headers": [
+              "Package",
+              "Range",
+              "Unit price",
+              "Total"
+            ],
+            "rows": [
+              ["Package 1", "From 1 to 1,000", "S/ 0.030", "S/ 30.00"],
+              ["Package 2", "From 1,001 to 5,000", "S/ 0.0250", "S/ 125.00"],
+              ["Package 3", "From 5,001 to 10,000", "S/ 0.0230", "S/ 200.00"],
+              ["Package 4", "From 10,001 to 50,000", "S/ 0.0200", "S/ 1,000.00"]
+            ],
+            "extra": {
+              "titulo": "Private database",
+              "items": [
+                "Exclusive hosting of your customer information",
+                "Higher speed and response time, direct channel to RENIEC and SUNAT",
+                "One-time payment: S/ 1,000.00"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "titulo": "Need help choosing the right plan?",
+    "descripcion": "A DGD consultant guides you on which Codeplex plan fits your volume and which implementation service you need.",
+    "primario": "Talk to a consultant"
+  }
+}

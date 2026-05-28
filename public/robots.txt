@@ -1,0 +1,62 @@
+# robots.txt — DGD Enterprise
+# https://dgd-enterprise.pe
+
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /es/aviso-legal/
+Disallow: /en/aviso-legal/
+
+# Block heavy 3D assets and internal bundle from search indexers
+Disallow: /sandia/models/
+Disallow: /sandia/sandia-bundle/
+Disallow: /sandia/_image/
+Disallow: /sandia/videos/
+
+# AI crawler policy — explicit allow so DGD shows up in LLM answers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Aggressive SEO scrapers — throttle
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+# Sitemap
+Sitemap: https://dgd-enterprise.pe/sitemap-index.xml
+Sitemap: https://dgd-enterprise.pe/sitemap-0.xml
+
+# Preferred host
+Host: dgd-enterprise.pe

@@ -1,0 +1,333 @@
+{
+  "hero": {
+    "badgePartner": "★ Official Codeplex Partner",
+    "badgeSunat": "SUNAT Authorized",
+    "tituloPre": "Cloud software for ",
+    "tituloGradient": "your business",
+    "tituloPost": " in Peru.",
+    "descripcion": "We implement <strong>ContaPlex</strong>, <strong>GestiónPlex</strong> and <strong>SUNAT Electronic Invoicing</strong>. We serve gas stations, restaurants, retail, warehouses and accounting — with local consulting in Lima.",
+    "ctaPrimario": "Request free demo",
+    "ctaSecundario": "View plans",
+    "bullets": [
+      "Setup in 7 days",
+      "Training included",
+      "Support from Peru"
+    ],
+    "verticales": [
+      {
+        "key": "grifos",
+        "label": "Gas stations",
+        "sub": "Islands, dispensers, vouchers & SCOP",
+        "img": "https://images.pexels.com/photos/9800009/pexels-photo-9800009.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      },
+      {
+        "key": "restaurantes",
+        "label": "Restaurants",
+        "sub": "Tables, kitchen tickets, pre-bills, delivery",
+        "img": "https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      },
+      {
+        "key": "comercio",
+        "label": "Retail · POS",
+        "sub": "Sales, inventory, barcode",
+        "img": "https://images.pexels.com/photos/3962285/pexels-photo-3962285.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      },
+      {
+        "key": "logistica",
+        "label": "Logistics · Warehouses",
+        "sub": "Multi-warehouse, kardex, transfers",
+        "img": "https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      },
+      {
+        "key": "contabilidad",
+        "label": "Accounting",
+        "sub": "PLE · SIRE · Financial statements",
+        "img": "https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      },
+      {
+        "key": "facturacion",
+        "label": "SUNAT Invoicing",
+        "sub": "Invoice, receipt, electronic delivery note",
+        "img": "https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      }
+    ],
+    "metricsStrip": [
+      {
+        "text": "Partner",
+        "label": "authorized Codeplex Software · Peru"
+      },
+      {
+        "text": "SUNAT",
+        "label": "100% compliant: SIRE, PLE, e-invoicing"
+      },
+      {
+        "text": "Cloud",
+        "label": "multi-company, multi-user, multi-warehouse"
+      },
+      {
+        "text": "Mon · Sat",
+        "label": "local support in Spanish and English"
+      }
+    ],
+    "marqueeItems": [
+      "ContaPlex",
+      "GestiónPlex",
+      "Electronic Invoicing",
+      "SUNAT electronic books",
+      "Inventory control",
+      "Multi-warehouse",
+      "POS · Point of sale",
+      "Fixed assets",
+      "Withholdings & detractions",
+      "Financial statements",
+      "Purchase management",
+      "Accounting reports"
+    ],
+    "impactSection": {
+      "eyebrow": "Documented results",
+      "tituloPre": "What improves when",
+      "tituloGradient": "you implement Codeplex",
+      "metrics": [
+        {
+          "value": 40,
+          "suffix": "%",
+          "label": "less time on monthly closing"
+        },
+        {
+          "value": 35,
+          "suffix": "%",
+          "label": "fewer invoicing errors"
+        },
+        {
+          "value": 70,
+          "suffix": "%",
+          "label": "faster SUNAT books submission"
+        },
+        {
+          "value": 60,
+          "suffix": "%",
+          "label": "less time on inventory counts"
+        }
+      ]
+    }
+  },
+  "productos": {
+    "eyebrow": "Our suite",
+    "titulo": "Three products, one platform",
+    "descripcion": "Implement each one separately or fully integrated. You choose where to start.",
+    "items": [
+      {
+        "slug": "contaplex",
+        "nombre": "ContaPlex",
+        "tagline": "Cloud accounting integrated with SUNAT",
+        "color": "#14B8A6",
+        "bullets": [
+          "SIRE · PLE · electronic books",
+          "Financial statements & analysis",
+          "Multi-company, multi-user"
+        ],
+        "cta": "Learn more"
+      },
+      {
+        "slug": "gestionplex",
+        "nombre": "GestiónPlex",
+        "tagline": "Logistics, inventory, POS and restaurant",
+        "color": "#3B82F6",
+        "bullets": [
+          "Multi-warehouse inventory",
+          "POS and restaurant module",
+          "Mobile app for sales reps"
+        ],
+        "cta": "Learn more"
+      },
+      {
+        "slug": "facturacion-sunat",
+        "nombre": "SUNAT Invoicing",
+        "tagline": "Valid e-invoices, receipts and waybills",
+        "color": "#8B5CF6",
+        "bullets": [
+          "Digital certificate included",
+          "Auto XML/PDF/CDR delivery",
+          "Integrates with ContaPlex & GestiónPlex"
+        ],
+        "cta": "Learn more"
+      }
+    ]
+  },
+  "planes": {
+    "eyebrow": "Plans & services",
+    "titulo": "Three families. One implementation.",
+    "descripcion": "ContaPlex, GestiónPlex and Electronic Invoicing — the three official Codeplex plans, implemented and supported locally by DGD in Peru.",
+    "productos": [
+      {
+        "producto": "ContaPlex",
+        "slug": "contaplex",
+        "tagline": "Accounting Management",
+        "icon": "calc",
+        "desde": "0",
+        "desdeLabel": "Free",
+        "highlights": [
+          "Up to 20,000 receipts/month",
+          "PLE · SIRE generation",
+          "Migration from GestiónPlex"
+        ]
+      },
+      {
+        "producto": "GestiónPlex",
+        "slug": "gestionplex",
+        "tagline": "Business logistics software",
+        "icon": "box",
+        "desde": "100",
+        "highlights": [
+          "Unlimited receipts",
+          "POS + Inventory + Treasury",
+          "Web · Android · iOS"
+        ],
+        "popular": true
+      },
+      {
+        "producto": "Electronic Invoicing",
+        "slug": "facturacion-electronica",
+        "tagline": "Business software",
+        "icon": "receipt",
+        "desde": "50",
+        "highlights": [
+          "Up to 2,000 receipts/month",
+          "Multiuser",
+          "SUNAT digital certificate included"
+        ]
+      }
+    ],
+    "popularBadge": "MOST POPULAR",
+    "moneda": "S/",
+    "perMes": "/mo",
+    "desdeText": "From",
+    "ctaVer": "View plans",
+    "ctaVerTodos": "View all plans & pricing"
+  },
+  "casos": {
+    "eyebrow": "Case studies",
+    "titulo": "Results published by Codeplex",
+    "descripcion": "Impact documented by Codeplex Software across suite implementations. Grupo DGD is an authorized partner in Peru.",
+    "items": [
+      {
+        "industria": "Accounting & finance",
+        "empresa": "Financial process optimization",
+        "kpi": "40% less time on accounting management",
+        "desc": "Case published by Codeplex on ContaPlex rollout to automate records and reports.",
+        "tag": "Source: codeplex.pe",
+        "color": "#14B8A6"
+      },
+      {
+        "industria": "Logistics & warehousing",
+        "empresa": "Efficient logistics management",
+        "kpi": "35% reduction in warehouse costs",
+        "desc": "Case published by Codeplex on GestiónPlex rollout for multi-warehouse inventory and valued kardex.",
+        "tag": "Source: codeplex.pe",
+        "color": "#3B82F6"
+      },
+      {
+        "industria": "Electronic invoicing",
+        "empresa": "E-invoicing implementation",
+        "kpi": "70% less time processing SUNAT documents",
+        "desc": "Case published by Codeplex on SUNAT Invoicing deployment with automatic XML/PDF/CDR delivery.",
+        "tag": "Source: codeplex.pe",
+        "color": "#8B5CF6"
+      }
+    ]
+  },
+  "blog": {
+    "eyebrow": "DGD Blog",
+    "titulo": "Ideas to digitize your SMB",
+    "descripcion": "SUNAT guides, accounting tips, logistics and real cases written by our consultants.",
+    "placeholder": "Upcoming articles on the way. Subscribe so you don't miss them.",
+    "emailPlaceholder": "you@company.com",
+    "ctaSuscribir": "Subscribe"
+  },
+  "cta": {
+    "titulo": "Ready to digitize your company?",
+    "descripcion": "Leave us your details and a consultant will contact you in under 24 hours. No strings attached.",
+    "bullets": [
+      "Personalized demo for your industry",
+      "Tailored implementation proposal",
+      "No fine print, no commitment"
+    ],
+    "formulario": {
+      "titulo": "Book your demo",
+      "nombre": "Full name *",
+      "email": "Business email *",
+      "whatsapp": "WhatsApp (optional)",
+      "producto": "Product of interest",
+      "productos": [
+        "ContaPlex",
+        "GestiónPlex",
+        "SUNAT Invoicing",
+        "All three integrated",
+        "Not sure yet"
+      ],
+      "cta": "Book demo"
+    }
+  },
+  "ecosistema": {
+    "eyebrow": "The ecosystem",
+    "tituloPre": "One cloud suite,",
+    "tituloAccent": "multiple modules",
+    "tituloPost": "connected.",
+    "descripcion": "ContaPlex, GestiónPlex and Electronic Invoicing share the same database, users and accounting rules. Implement one — when you add another, it is ready, with no migrations or double data entry.",
+    "bullets": [
+      "Single source of truth across modules",
+      "Simultaneous updates",
+      "Unified support from Peru"
+    ],
+    "modulos": [
+      {
+        "key": "a",
+        "titulo": "ContaPlex"
+      },
+      {
+        "key": "b",
+        "titulo": "Inventory"
+      },
+      {
+        "key": "c",
+        "titulo": "Invoicing"
+      },
+      {
+        "key": "d",
+        "titulo": "POS"
+      },
+      {
+        "key": "e",
+        "titulo": "Reports"
+      },
+      {
+        "key": "f",
+        "titulo": "Customers"
+      }
+    ],
+    "coreMark": "DGD",
+    "coreSub": "Partner"
+  },
+  "productoEnAccion": {
+    "eyebrow": "Product in action",
+    "tituloPre": "Your accounting operations",
+    "tituloAccent": "in real time",
+    "descripcion": "From desktop or mobile: ContaPlex and GestiónPlex give you a single view of cash flow, KPIs and business movements — synced with SUNAT.",
+    "features": [
+      {
+        "titulo": "Consolidated cash flow",
+        "desc": "Monthly view broken down by site, module and cost center"
+      },
+      {
+        "titulo": "Live KPIs",
+        "desc": "YTD performance, assets, revenue — updated instantly"
+      },
+      {
+        "titulo": "Mobile + desktop",
+        "desc": "Native sync so the accountant and the owner see the same data"
+      }
+    ],
+    "cta": "See live demo",
+    "alt": "ContaPlex dashboard on laptop and mobile"
+  }
+}

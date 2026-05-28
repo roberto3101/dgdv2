@@ -1,0 +1,657 @@
+<!DOCTYPE html><html lang="en" style="scrollbar-gutter: stable;"> <head><script>
+  (function () {
+    if (window.__dgdScrollThrottled) return;
+    window.__dgdScrollThrottled = true;
+    var origAdd = EventTarget.prototype.addEventListener;
+    var rafQueue = new WeakMap();
+    EventTarget.prototype.addEventListener = function (type, listener, opts) {
+      if (type === 'scroll' && typeof listener === 'function') {
+        var wrapped = function (ev) {
+          if (rafQueue.get(listener)) return;
+          rafQueue.set(listener, true);
+          requestAnimationFrame(function () {
+            rafQueue.set(listener, false);
+            listener.call(this, ev);
+          }.bind(this));
+        };
+        // Force passive for scroll perf
+        if (opts === undefined || opts === null) opts = { passive: true };
+        else if (typeof opts === 'object' && opts.passive === undefined) opts.passive = true;
+        return origAdd.call(this, type, wrapped, opts);
+      }
+      return origAdd.call(this, type, listener, opts);
+    };
+  })();
+  </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.png"><meta name="generator" content="Astro v5.17.3"><!-- Page Metadata --><meta name="description" content="Official Codeplex partner in Peru. We implement ContaPlex (cloud accounting), GestiónPlex (logistics, POS) and SUNAT Electronic Invoicing in Lima and across Peru."><meta name="keywords" content="ContaPlex, GestiónPlex, SUNAT invoicing, accounting software Peru, SMB ERP Peru, business software Lima, Codeplex partner, SIRE PLE SUNAT, cloud accounting, POS Peru, software for gas stations, restaurant software, retail POS, electronic invoicing Peru"><!-- OpenGraph Tags --><meta property="og:title" content="DGD Enterprise — Cloud business software for SMBs in Peru"><meta property="og:description" content="Official Codeplex partner in Peru. We implement ContaPlex (cloud accounting), GestiónPlex (logistics, POS) and SUNAT Electronic Invoicing in Lima and across Peru."><meta property="og:type" content="website"><meta property="og:url" content="https://dgd-enterprise.pe/en/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp"><meta property="og:image:alt" content="DGD Enterprise — Enterprise Software, Lima, Peru"><meta property="og:site_name" content="Sandia"><!-- Twitter Tags --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@dgd_enterprise"><meta name="twitter:title" content="DGD Enterprise — Cloud business software for SMBs in Peru"><meta name="twitter:description" content="Official Codeplex partner in Peru. We implement ContaPlex (cloud accounting), GestiónPlex (logistics, POS) and SUNAT Electronic Invoicing in Lima and across Peru."><meta name="twitter:image" content="https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp"><meta name="twitter:image:alt" content="DGD Enterprise — Enterprise Software, Lima, Peru"><title>DGD Enterprise — Cloud business software for SMBs in Peru</title><link rel="stylesheet" href="/sandia/sandia-bundle/_slug_.0KdxgHvZ.css">
+<style>div[data-astro-cid-ug3ymvrb][data-centered=true]{opacity:1!important;clip-path:inset(0 0 0 0)!important;transform:translateY(0)!important}.section-5_wrapper[data-astro-cid-pppfwv7c]{--offset: 14%;clip-path:polygon(0% calc(71vh + var(--offset)),41% calc(20vh + var(--offset)),50% calc(35vh + var(--offset)),70% calc(1vh + var(--offset)),100% calc(47vh + var(--offset)),100% calc(75vh - var(--offset)),70% calc(29vh - var(--offset)),50% calc(63vh - var(--offset)),41% calc(48vh - var(--offset)),0% calc(99vh - var(--offset)));will-change:clip-path}
+.marquee-container[data-astro-cid-pskpqpnj]{overflow:hidden;user-select:none;mask:linear-gradient(90deg,transparent,white 20%,white 80%,transparent);-webkit-mask:linear-gradient(90deg,transparent,white 20%,white 80%,transparent);width:100%}.marquee-track[data-astro-cid-pskpqpnj]{display:flex;width:max-content;animation:scroll 20s linear infinite;will-change:transform}.marquee-content[data-astro-cid-pskpqpnj]{flex-shrink:0;display:flex;align-items:center;padding-right:6rem}@keyframes scroll{0%{transform:translate(0)}to{transform:translate(-25%)}}.marquee-container[data-astro-cid-pskpqpnj]:not(.in-viewport){.marquee-track[data-astro-cid-pskpqpnj]{animation-play-state:paused;will-change:auto}}.logos-marquee-container[data-astro-cid-pskpqpnj]{overflow:hidden;user-select:none;mask:linear-gradient(90deg,transparent,white 15%,white 85%,transparent);-webkit-mask:linear-gradient(90deg,transparent,white 15%,white 85%,transparent);width:100%}.logos-track[data-astro-cid-pskpqpnj]{display:flex;width:max-content;animation:scroll-logos 30s linear infinite;will-change:transform}.logos-marquee-content[data-astro-cid-pskpqpnj]{display:flex;align-items:center;flex-shrink:0}@keyframes scroll-logos{0%{transform:translate(-50%)}to{transform:translate(0)}}
+@keyframes model-ui-blink{0%,20.1%,40%,60.1%,80%{opacity:0}20%,40.1%,60%,80.1%,to{opacity:1}}@keyframes model-ui-scale{0%{transform:rotate(45deg) scale(0)}to{transform:rotate(45deg) scale(1)}}@keyframes model-ui-stroke{0%{stroke-dashoffset:250}to{stroke-dashoffset:0}}.model-ui-losange,.model-ui-line,.model-ui-text{opacity:0;font-size:.8rem}.model-ui-losange{transform-box:fill-box;transform-origin:center}.model-ui-active .model-ui-losange{animation:model-ui-blink .25s linear forwards,model-ui-scale .2s .25s cubic-bezier(.175,.885,.32,1.5) forwards}.model-ui-active .model-ui-line{animation:model-ui-blink .15s .3s linear forwards,model-ui-stroke 1s .45s cubic-bezier(.2,1,.2,1) forwards}.model-ui-active .model-ui-text{animation:model-ui-blink .25s .75s linear forwards}.model-ui-leaving .model-ui-text{animation:model-ui-blink .25s 0s linear reverse both}.model-ui-leaving .model-ui-line{animation:model-ui-stroke 1s .3s cubic-bezier(.2,1,.2,1) reverse both,model-ui-blink .15s .55s linear reverse both}.model-ui-leaving .model-ui-losange{animation:model-ui-scale .2s .55s cubic-bezier(.175,.885,.32,1.5) reverse both,model-ui-blink .25s .75s linear reverse both}
+</style><style>
+  /* Hide the Sandia 3D character in the contact-preview section */
+  section[data-section="section-6"] canvas {
+    display: none !important;
+  }
+  /* Lay down a DGD-themed background image with subtle overlay */
+  section[data-section="section-6"] {
+    position: relative;
+    background-image:
+      linear-gradient(180deg, rgba(25,24,24,.55) 0%, rgba(25,24,24,.78) 80%),
+      url("/sandia/pictures/dgd-gallery-4.webp");
+    background-size: cover;
+    background-position: center;
+  }
+  /* Hide R3F-related astro-islands in that section too */
+  section[data-section="section-6"] astro-island {
+    display: none !important;
+  }
+  /* Restore visibility of the actual contact content (text, form, links) */
+  section[data-section="section-6"] .text,
+  section[data-section="section-6"] [class*="title"],
+  section[data-section="section-6"] [class*="text-gold"],
+  section[data-section="section-6"] ul,
+  section[data-section="section-6"] li,
+  section[data-section="section-6"] p,
+  section[data-section="section-6"] a,
+  section[data-section="section-6"] form,
+  section[data-section="section-6"] input,
+  section[data-section="section-6"] button,
+  section[data-section="section-6"] .text-gold-400,
+  section[data-section="section-6"] .text-gray-50 {
+    position: relative;
+    z-index: 2;
+  }
+</style><link rel="preload" as="image" href="/sandia/pictures/dgd-gallery-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/sandia/pictures/cambiaesteicono-libro.webp" fetchpriority="high"><script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","ProfessionalService","LocalBusiness"],"@id":"https://dgd-enterprise.pe/#organization","name":"DGD Enterprise","legalName":"Grupo DGD & Systems Perú S.A.C.","url":"https://dgd-enterprise.pe","logo":{"@type":"ImageObject","url":"https://dgd-enterprise.pe/logo.png","width":512,"height":512},"image":"https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp","description":"DGD Enterprise S.A.C. — Authorized official Codeplex Software partner in Peru. We implement ContaPlex (cloud accounting), GestiónPlex (logistics, inventory, POS) and SUNAT Electronic Invoicing for Peruvian SMBs.","foundingDate":"2024","slogan":"Business software for Peruvian SMBs","address":{"@type":"PostalAddress","streetAddress":"Av. La Encalada 1257, of. 802","addressLocality":"Santiago de Surco","addressRegion":"Lima","postalCode":"15023","addressCountry":"PE"},"geo":{"@type":"GeoCoordinates","latitude":-12.1,"longitude":-76.97},"contactPoint":[{"@type":"ContactPoint","telephone":"+51-1-748-9999","email":"contacto@dgd-enterprise.pe","contactType":"customer service","availableLanguage":["Spanish","English"],"areaServed":"PE"}],"sameAs":["https://codeplex.pe"],"areaServed":[{"@type":"Country","name":"Peru"},{"@type":"City","name":"Lima"},{"@type":"City","name":"Arequipa"},{"@type":"City","name":"Trujillo"},{"@type":"City","name":"Chiclayo"},{"@type":"City","name":"Cusco"},{"@type":"City","name":"Piura"}],"knowsAbout":["ContaPlex","GestiónPlex","SUNAT Electronic Invoicing","Cloud accounting","Peru accounting software","SMB ERP","SIRE","PLE","POS","Multi-warehouse","SUNAT electronic books","Codeplex partner"],"priceRange":"$","currenciesAccepted":"PEN, USD","paymentAccepted":["Cash","Credit Card","Bank Transfer"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"DGD Enterprise products","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"ContaPlex","applicationCategory":"BusinessApplication","operatingSystem":"Cloud","description":"Cloud accounting integrated with SUNAT — SIRE, PLE, electronic books."}},{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"GestiónPlex","applicationCategory":"BusinessApplication","operatingSystem":"Cloud","description":"Logistics, multi-warehouse inventory, POS and restaurant module."}},{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"SUNAT Electronic Invoicing","applicationCategory":"BusinessApplication","operatingSystem":"Cloud","description":"SUNAT electronic invoices, receipts and delivery notes with digital certificate included."}}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://dgd-enterprise.pe/#website","url":"https://dgd-enterprise.pe","name":"DGD Enterprise","description":"DGD Enterprise S.A.C. — Authorized official Codeplex Software partner in Peru. We implement ContaPlex (cloud accounting), GestiónPlex (logistics, inventory, POS) and SUNAT Electronic Invoicing for Peruvian SMBs.","inLanguage":"en-US","publisher":{"@id":"https://dgd-enterprise.pe/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://dgd-enterprise.pe/en/#webpage","url":"https://dgd-enterprise.pe/en/","inLanguage":"en-US","isPartOf":{"@id":"https://dgd-enterprise.pe/#website"},"about":{"@id":"https://dgd-enterprise.pe/#organization"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dgd-enterprise.pe/en/"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dgd-enterprise.pe/en/"}]}</script><link rel="alternate" hreflang="es" href="https://dgd-enterprise.pe/es/">
+<link rel="alternate" hreflang="en" href="https://dgd-enterprise.pe/en/">
+<link rel="alternate" hreflang="x-default" href="https://dgd-enterprise.pe/es/">
+<link rel="canonical" href="https://dgd-enterprise.pe/en/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<meta name="bingbot" content="index, follow">
+<meta name="author" content="DGD Enterprise">
+<meta name="publisher" content="DGD Enterprise S.A.C.">
+<meta name="theme-color" content="#191818" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e7b366" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=yes">
+<meta http-equiv="content-language" content="en-US">
+<meta name="geo.region" content="PE-LIM">
+<meta name="geo.placename" content="Lima">
+<meta name="geo.position" content="-12.10;-76.97">
+<meta name="ICBM" content="-12.10, -76.97">
+<meta name="application-name" content="DGD Enterprise">
+<meta name="apple-mobile-web-app-title" content="DGD Enterprise">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="msapplication-TileColor" content="#e7b366">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<meta property="og:site_name" content="DGD Enterprise">
+<meta property="og:image" content="https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="DGD Enterprise — software empresarial cloud para PYMEs peruanas">
+<meta property="og:locale:alternate" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dgd-enterprise.pe/sandia/pictures/dgd-gallery-1.webp">
+<meta name="twitter:image:alt" content="DGD Enterprise — software empresarial cloud">
+<meta name="twitter:site" content="@dgd_enterprise">
+<meta name="twitter:creator" content="@dgd_enterprise">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="shortcut icon" href="/favicon.png">
+<link rel="me" href="mailto:contacto@dgd-enterprise.pe">
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+<link rel="dns-prefetch" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()))}</script></head> <body class="bg-gray-950"> <div id="sandia-preloader" style="display:none" aria-hidden="true" aria-live="polite" data-astro-cid-nkbk7qq5> <div class="preloader-content" data-astro-cid-nkbk7qq5> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 35.541" width="110" height="35.541" data-astro-cid-nkbk7qq5> <path style="fill:none;stroke:rgba(231,179,102,0.2);stroke-linecap:round;stroke-linejoin:bevel;stroke-width:.5px" d="m0.374 35.167 22.006 -21.241L30.718 20.762 51.958 0.27l14.421 18.97 1.518 -11.385 12.138 10.62 12.903 -1.518 16.687 17.457" data-astro-cid-nkbk7qq5></path> <path class="preloader-path" pathLength="1" style="fill:none;stroke:#e7b366;stroke-linecap:round;stroke-linejoin:bevel;stroke-width:1.2px" d="m0.374 35.167 22.006 -21.241L30.718 20.762 51.958 0.27l14.421 18.97 1.518 -11.385 12.138 10.62 12.903 -1.518 16.687 17.457" data-astro-cid-nkbk7qq5></path> </svg> <!-- <div class="preloader-bar" role="progressbar" aria-label="Loading">
+      <div class="preloader-bar-fill"></div>
+    </div> --> <div class="preloader-logo" data-astro-cid-nkbk7qq5> <p data-astro-cid-nkbk7qq5>your</p> <p data-astro-cid-nkbk7qq5>partner</p> <p data-astro-cid-nkbk7qq5>digital</p> </div> </div> <div class="preloader-frame" data-astro-cid-nkbk7qq5> <span class="corner corner-tl" data-astro-cid-nkbk7qq5>+</span> <span class="corner corner-tr" data-astro-cid-nkbk7qq5>+</span> <span class="corner corner-bl" data-astro-cid-nkbk7qq5>+</span> <span class="corner corner-br" data-astro-cid-nkbk7qq5>+</span> </div> </div>  <script>
+  (function () {
+    const STORAGE_KEY = "sandia_preloaded";
+    const preloader = document.getElementById("sandia-preloader");
+    if (!preloader) return;
+
+    // Déjà visité → ne pas afficher
+    if (sessionStorage.getItem(STORAGE_KEY)) {
+      preloader.remove();
+      return;
+    }
+
+    // 1ère visite : afficher immédiatement
+
+    window.__sandiaPreloaderShown = true;
+    window.scrollTo(0, 0);
+    preloader.style.display = "flex";
+    document.body.style.overflow = "hidden";
+
+    const ps = preloader.querySelectorAll(".preloader-logo > p");
+    const svg = preloader.querySelector(".preloader-content > svg");
+    const dur = 400,
+      stagger = 130,
+      outDur = 400,
+      outStagger = 160;
+    let outPlayed = false;
+
+    function playIn() {
+      svg.style.opacity = "1";
+      svg.style.transform = "scale(0.75)";
+      ps.forEach(function (p, i) {
+        setTimeout(function () {
+          p.style.transition = "opacity " + dur + "ms ease, transform " + dur + "ms ease";
+          p.style.opacity = "1";
+          p.style.transform = "translateY(0)";
+        }, i * stagger);
+      });
+      setTimeout(function () {
+        svg.style.transition = "opacity 500ms ease, transform 3000ms linear";
+        svg.style.opacity = "1";
+        svg.style.transform = "scale(1)";
+      }, 300);
+    }
+
+    function playOut() {
+      if (outPlayed) return;
+
+      const frame = preloader.querySelector(".preloader-frame");
+      if (frame) frame.classList.add("is-closing");
+
+      const footer = document.querySelector("sandia-footer");
+      if (footer) {
+        footer.style.display = "none";
+      }
+
+      outPlayed = true;
+      ps.forEach(function (p, i) {
+        setTimeout(
+          function () {
+            p.style.transition = "opacity " + outDur + "ms ease-in, transform " + outDur + "ms ease-out";
+            p.style.opacity = "0";
+            p.style.transform = "translateY(-20px)";
+          },
+          outStagger + i * outStagger,
+        );
+      });
+      const t = outStagger + (ps.length - 1) * outStagger + outDur;
+      setTimeout(function () {
+        svg.style.transition = "opacity 400ms ease, transform 400ms ease";
+        svg.style.opacity = "0";
+        svg.style.transform = "scale(1.3)";
+      }, t);
+      setTimeout(function () {
+        window.dispatchEvent(new CustomEvent("preloader:hiding"));
+        preloader.classList.add("is-hiding");
+        document.body.style.overflow = "";
+        preloader.addEventListener(
+          "transitionend",
+          function () {
+            preloader.remove();
+                sessionStorage.setItem(STORAGE_KEY, "1");
+            if (footer) {
+              setTimeout(() => {
+                footer.style.display = "block";
+              }, 1000);
+            }
+          },
+          { once: true },
+        );
+
+        // Clip-path reveal sur <main>
+        if (window.CSS && window.CSS.registerProperty) {
+          try {
+            window.CSS.registerProperty({ name: "--offset", syntax: "<percentage>", inherits: true, initialValue: "14%" });
+          } catch (e) {}
+        }
+        const revealStyle = document.createElement("style");
+        revealStyle.textContent =
+          "@keyframes preloader-reveal {" +
+          "  from { --offset: 14%; }" +
+          "  to   { --offset: -80%; }" +
+          "}" +
+          "main.preloader-revealing {" +
+          "  clip-path: polygon(" +
+          "    0% calc(71vh + var(--offset))," +
+          "    41% calc(20vh + var(--offset))," +
+          "    50% calc(35vh + var(--offset))," +
+          "    70% calc(1vh + var(--offset))," +
+          "    100% calc(47vh + var(--offset))," +
+          "    100% calc(75vh - var(--offset))," +
+          "    70% calc(29vh - var(--offset))," +
+          "    50% calc(63vh - var(--offset))," +
+          "    41% calc(48vh - var(--offset))," +
+          "    0% calc(99vh - var(--offset))" +
+          "  );" +
+          "  height: 100dvh;" +
+          "  position: relative;" +
+          "  will-change: clip-path;" +
+          "  animation: preloader-reveal 0.7s ease-in-out forwards;" +
+          "}";
+        document.head.appendChild(revealStyle);
+        const mainEl = document.querySelector("main");
+        if (mainEl) {
+          mainEl.classList.add("preloader-revealing");
+          mainEl.addEventListener(
+            "animationend",
+            function () {
+              mainEl.style.removeProperty("height");
+              mainEl.style.removeProperty("clip-path");
+              mainEl.classList.remove("preloader-revealing");
+              revealStyle.remove();
+            },
+            { once: true },
+          );
+        }
+      }, t + 250);
+    }
+
+    playIn();
+
+    window.addEventListener(
+      "hero:ready",
+      function () {
+        window.__heroReady = true;
+        playOut();
+      },
+      { once: true },
+    );
+
+    // Fallback sécuritaire : 7s max
+    setTimeout(playOut, 7000);
+  })();
+</script> <div data-transition="idle" class="sandia__transition perspective-distant transform-3d w-screen h-screen block fixed top-0 left-0 z-999 aspect-video bg-gold-400 z-max" data-astro-cid-xosfludo> <div class="w-full h-full" data-previous-transition="/sandia/pictures/dgd-gallery-1.webp" style="background-image: url('/sandia/pictures/dgd-gallery-1.webp'); background-size: cover; background-position: center;" data-astro-cid-xosfludo></div> </div> <script type="module" src="/sandia/sandia-bundle/Transition.astro_astro_type_script_index_0_lang.C0gbj439.js"></script> <div class="fixed top-0 left-0 w-full h-full z-[9999] pointer-events-none bg-[url(/sandia/pictures/sandia-noise-background.webp)] " style="opacity: 0.08"></div> <section class="overflow-x-clip transition-opacity duration-300 ease-in-out"> <div class="hidden fixed h-screen inset-0 z-50 border-10 border-gray-950 pointer-events-none"> <div class="absolute top-0 left-0 w-20 h-20 -translate-10 rotate-45 bg-gray-950"></div> <div class="absolute bottom-0 right-0 w-20 h-20 translate-10 rotate-45 bg-gray-950"></div> </div> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).only=e;window.dispatchEvent(new Event("astro:only"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><sandia-header class="block fixed top-0 left-0 right-0 z-max transition-transform duration-300 ease-in-out will-change-transform"> <div class="flex items-center justify-between w-fit p-10 bg-transparent text-white fixed w-full z-999 top-0 left-0 pointer-events-none  | max-sm:p-4"> <a href="/en/" class="pointer-events-auto flex-0 w-fit"><astro-island uid="27ez4e" component-url="/sandia/sandia-bundle/LogoWrapper.BcqqkGxT.js" component-export="LogoWrapper" renderer-url="/sandia/sandia-bundle/client.B27DGuqd.js" props="{}" ssr client="only" opts="{&quot;name&quot;:&quot;LogoWrapper&quot;,&quot;value&quot;:true}"></astro-island></a> <astro-island uid="XqLef" component-url="/sandia/sandia-bundle/Menu.BqGxZl3w.js" component-export="Menu" renderer-url="/sandia/sandia-bundle/client.B27DGuqd.js" props="{}" ssr client="only" opts="{&quot;name&quot;:&quot;Menu&quot;,&quot;value&quot;:true}"></astro-island> </div> </sandia-header> <script type="module" src="/sandia/sandia-bundle/Header.astro_astro_type_script_index_0_lang.cvC5YVq4.js"></script>   <main class="md:h-500"> <section data-section="section-1" class="section-1 | relative z-10 bg-gray-950 w-screen h-screen"> <div class="h-full grid"> <div class="row-1 col-1 h-full"> <astro-island uid="Zz8yx5" component-url="/sandia/sandia-bundle/CanvasHero.DAzrOYaN.js" component-export="CanvasHero" renderer-url="/sandia/sandia-bundle/client.B27DGuqd.js" props="{}" ssr client="only" opts="{&quot;name&quot;:&quot;CanvasHero&quot;,&quot;value&quot;:&quot;react&quot;}"></astro-island> </div> <div inert class="w-screen h-screen row-1 col-1 flex items-end"> <h1 class="sr-only">DGD ENTERPRISE</h1> <div class="flex relative w-screen justify-between -translate-y-20 px-6 [&_h2]:text-body [&_h2]:text-gold-200 [&_h2]:tracking-widest [&_h2]:text-center | max-sm:flex-col max-sm:-translate-y-40 max-sm:space-y-2"> <h2 class="h2_1 | max-sm:order-1"></h2> <h2 class="h2_2 | animate-bounce absolute inset-0 | max-sm:order-3 max-sm:translate-y-18"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto stroke-gold-200"><path d="m6 9 6 6 6-6"></path></svg> </h2> <h2 class="h2_3 | max-sm:order-2"></h2> </div> </div> <div inert class="w-screen row-1 col-1 flex items-start justify-center translate-y-16"> <h2 class="h2_0 | relative text-gray-950 font-quantico text-sm uppercase text-center min-w-2xs tracking-widest"></h2> </div> </div> <script type="module">class l{el;chars;queue=[];frameRequest=0;frame=0;resolve=()=>{};constructor(t){this.el=t,this.chars="!<>-_/[]{}—=+*^?#________",this.update=this.update.bind(this)}setText(t){const r=this.el.innerText,s=Math.max(r.length,t.length),a=new Promise(e=>this.resolve=e);this.queue=[];for(let e=0;e<s;e++){const h=r[e]||"",i=t[e]||"",n=Math.floor(Math.random()*40),o=n+Math.floor(Math.random()*40);this.queue.push({from:h,to:i,start:n,end:o})}return cancelAnimationFrame(this.frameRequest),this.frame=0,this.update(),a}update(){let t="",r=0;for(let s=0,a=this.queue.length;s<a;s++){let{from:e,to:h,start:i,end:n,char:o}=this.queue[s];this.frame>=n?(r++,t+=h):this.frame>=i?((!o||Math.random()<.28)&&(o=this.randomChar(),this.queue[s].char=o),t+=`<span class="dud">${o}</span>`):t+=e}this.el.innerHTML=t,r===this.queue.length?this.resolve():(this.frameRequest=requestAnimationFrame(this.update),this.frame++)}randomChar(){return this.chars[Math.floor(Math.random()*this.chars.length)]}}const c=[{selector:"h2.h2_0",texts:["DIGITAL SERVICES"],timeout:5e3},{selector:"h2.h2_1",texts:["CLOUD ACCOUNTING","INVENTORY MANAGEMENT","SUNAT INVOICING"],timeout:2e3},{selector:"h2.h2_22",texts:["scroll to continue"],timeout:2800},{selector:"h2.h2_3",texts:["CODEPLEX PARTNER","CUSTOM SOFTWARE","SMBs IN PERU"],timeout:3200}];c.forEach(({selector:u,texts:t,timeout:r})=>{const s=document.querySelector(u);if(!s)return;const a=new l(s);let e=0;const h=()=>{a.setText(t[e]).then(()=>{setTimeout(h,Math.random()*2e3+r),e=(e+1)%t.length})};h()});</script> <div class="dgd-hero-brand" aria-hidden="true">
+  <strong>ENTERPRISE</strong>
+</div>
+<style>
+.dgd-hero-brand {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  pointer-events: none;
+  text-align: center;
+  font-family: 'Quantico', monospace;
+  text-transform: uppercase;
+  user-select: none;
+}
+.dgd-hero-brand strong {
+  display: block;
+  font-size: clamp(16px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: .45em;
+  color: #faf1da;
+  opacity: .85;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .8);
+  padding-left: .45em;
+}
+@media (max-width: 720px) {
+  .dgd-hero-brand { top: 64%; }
+  .dgd-hero-brand strong { letter-spacing: .3em; }
+}
+</style></section> <section data-section="section-2" class="section-2 | relative z-10 bg-gray-50 min-h-screen overflow-hidden"> <div class="grid items-end -translate-y-1 mix-blend-darken relative z-max"> <svg class="col-1 row-1 mx-auto fill-gray-950 w-2/3 min-h-30 max-h-[200px] | max-md:w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1073.765 171.765" preserveAspectRatio="xMidYMin meet"> <path d="M1.417 0H1072.05L926.132 169.673H130.368z"></path> </svg> <svg class="col-1 row-1 mx-auto" xmlns="http://www.w3.org/2000/svg" width="763" height="112"> <path fill-rule="evenodd" class="fill-gray-50 translate-y-0.5" d="M.35 111.239 78.4 43.37l47.508 3.394L156.449 28.1l42.418 15.27 22.058-5.09 23.754-10.18L283.703.952l33.935 30.541h23.754l20.361 22.057 39.024 3.394 27.148-25.451 71.263 10.18 30.541-11.877 20.36-16.967 55.992 27.147 33.935 11.878 23.754-8.484 35.631 1.697 18.664 16.967 44.115 47.508z"></path> </svg> </div> <section class="flex relative translate-y-10 h-calc(100%_-_200px) z-10 | max-sm:translate-y-0 max-sm:h-auto"> <div class="p-10 w-1/2 row-1 col-1 mb-24 | max-sm:w-3/4 max-sm:py-0"> <div class="animate-web -title | user-select-text [&>p]:title-animate [&>p]:title-h1"> <p>up to</p> <p>the height</p> <p class="text-gold-400">of your</p> <p class="text-gold-400">ambitions</p> </div> <div class="text flex flex-col gap-5 my-5 w-full 2xl:max-w-3/4"> <div class="grid gap-10 user-select-text pr-24 | max-sm:pr-0 max-sm:gap-5"> <div class="animate-web -text | col-1 row-1 [&>p]:text-pretty [&>p]:text-lead [&>p]:tracking-wide"> <p> At DGD Enterprise, every project is an ascent. We craft tailored technical journeys, secure every step, and always aim higher. </p> <p> With personalized web solutions, we help companies stand out, expand their reach, and strengthen their market position. </p> </div> <div class="col-1 row-1 opacity-20 [&>p]:text-pretty [&>p]:text-lead [&>p]:my-4 [&>p]:tracking-wide"> <p> At DGD Enterprise, every project is an ascent. We craft tailored technical journeys, secure every step, and always aim higher. </p> <p> With personalized web solutions, we help companies stand out, expand their reach, and strengthen their market position. </p> </div> </div> </div> <div class="max-sm:-translate-4"> <astro-button class> <a id="button-4mentifw" data-handle-click="true" href="/en/nosotros/" class="inline-flex items-center -translate-x-6 user-select-text group " rel="noopener noreferrer"> <p aria-hidden="true" class="grid content-center justify-center -rotate-45 left-7 bg-gray-50 relative z-10 transition-transform duration-300 group-hover:rotate-45 scale-[0.85] "> <span class="col-1 row-1 border-2 border-gold-400 w-9 h-9 transition-transform"></span> <span class="col-1 row-1 self-center mx-auto bg-gold-400  w-6 h-6"></span> </p> <p aria-hidden="true" class="relative left-1"> <svg width="19px" height="54px"> <path fill-rule="evenodd" stroke-width="2px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" class="fill-gray-50 stroke-gold-400" d="M15.876,50.977 L2.185,27.005 L15.876,1.742"></path> </svg> </p> <div> <p class="clip-path-inset-['20px_0_0_0'] inline-grid text-gray-950 group-hover:text-gold-400  transition-colors py-3.5 text-lg px-4 pl-6 border-gold-400 border-2 border-r-0 border-l-0  *:text-body *:font-quantico *:uppercase font-bold inline-block overflow-hidden "> <span class="row-1 col-1 whitespace-nowrap block transition-all group-hover:-translate-y-3.5 group-hover:skew-8 group-hover:scale-y-0 duration-350 clip-path-[inset(0_0_0_0)] group-hover:clip-path-[inset(0_0_25px_0)] ease-in-out">about dgd enterprise</span> <span aria-hidden="true" class="row-1 col-1 whitespace-nowrap block transition-all clip-path-[inset(25px_0_0_0)] group-hover:clip-path-[inset(0_0_0_0)] translate-y-3 duration-350 skew-8 group-hover:skew-0 group-hover:translate-y-0 ease-in-out">about dgd enterprise</span> </p> </div> <p aria-hidden="true" class="relative right-1"> <svg width="21px" height="54px"> <path fill-rule="evenodd" stroke-width="2px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" class="fill-gray-50 stroke-gold-400" d="M2.742,1.742 L17.796,25.876 L2.742,50.977 "></path> </svg> </p> </a> </astro-button> <script type="module">class s extends HTMLElement{connectedCallback(){this.querySelector("a")?.getAttribute("data-handle-click")==="true"&&this.addEventListener("click",t=>this.handleClick(t))}disconnectedCallback(){this.removeEventListener("click",this.handleClick)}handleClick(e){const t=this.querySelector("a").getAttribute("href");if(t?.startsWith("mailto:"))return;e.preventDefault();const i=new CustomEvent("transition",{detail:{href:t},bubbles:!0,composed:!0});this.dispatchEvent(i)}}customElements.define("astro-button",s);</script> </div> </div> <div class="flex justify-evenly basis-0 content-center [writing-mode:vertical-lr] rotate-180 text-center"> <div class="text-eyebrow font-bold user-select-text text-gray-600">DGD PEAK</div> <tiny-losange data-props-mouse-rotate="true"> <div aria-hidden="true" class="grid content-center justify-center -rotate-45 scale-75"> <span class="col-1 row-1 border border-gray-900 w-4 h-4"></span> <span class="col-1 row-1 self-center mx-auto border border-gray-900 w-2 h-2"></span> </div> </tiny-losange> <script type="module">class l extends HTMLElement{constructor(){super()}connectedCallback(){const e=this.querySelector("div"),s=this.dataset.propsMouseRotate==="true";document.addEventListener("mousemove",n=>{const t=e.getBoundingClientRect(),o=n.clientX-(t.left+t.width/2),a=n.clientY-(t.top+t.height/2),c=s?Math.atan2(a,o)*(180/Math.PI):45;e.style.transform=`rotate3d(0, 0, 1, ${c}deg) rotate(-45deg) scale(1)`})}}customElements.define("tiny-losange",l);</script> <c-altitude> <div class="*:text-eyebrow *:font-bold *:user-select-text *:text-gray-600 flex"><pre class="inline-block">ALTITUDE</pre> <span class="inline-block min-h-12">1877</span></div> </c-altitude> </div> </section> <astro-island uid="2dQjWT" component-url="/sandia/sandia-bundle/Canvas.BPYIbQDw.js" component-export="CanvasSection" renderer-url="/sandia/sandia-bundle/client.B27DGuqd.js" props="{&quot;className&quot;:[0,&quot;z-10 pointer-events-none!&quot;]}" ssr client="only" opts="{&quot;name&quot;:&quot;CanvasSection&quot;,&quot;value&quot;:&quot;react&quot;}"></astro-island> <div class="scale-150 origin-top-left translate-x-75 translate-y-2 absolute bottom-0 right-1/4 z-20 pointer-events-none"> <svg class="col-1 row-1 mx-auto" xmlns="http://www.w3.org/2000/svg" width="763" height="112"> <path fill-rule="evenodd" class="fill-gray-950 translate-y-0.5" d="M.35 111.239 78.4 43.37l47.508 3.394L156.449 28.1l42.418 15.27 22.058-5.09 23.754-10.18L283.703.952l33.935 30.541h23.754l20.361 22.057 39.024 3.394 27.148-25.451 71.263 10.18 30.541-11.877 20.36-16.967 55.992 27.147 33.935 11.878 23.754-8.484 35.631 1.697 18.664 16.967 44.115 47.508z"></path> </svg> </div> <img src="/sandia/pictures/cambiaesteicono-cumbre.webp" srcset="/sandia/pictures/cambiaesteicono-cumbre.webp 640w, /sandia/pictures/cambiaesteicono-cumbre.webp 750w, /sandia/pictures/cambiaesteicono-cumbre.webp 828w, /sandia/pictures/cambiaesteicono-cumbre.webp 1080w, /sandia/pictures/cambiaesteicono-cumbre.webp 1280w, /sandia/pictures/cambiaesteicono-cumbre.webp 1668w, /sandia/pictures/cambiaesteicono-cumbre.webp 1800w" loading="lazy" data-sandia-picture="4" alt="DGD Enterprise — who we are" decoding="async" fetchpriority="auto" sizes="(min-width: 1800px) 1800px, 100vw" style="--fit: cover; --pos: center;" data-astro-image="constrained" width="1800" height="1200" class="mountain-3d z-0 absolute top-0 left-0 mask-l-from-0.5 mask-b-from-60% mix-blend-darken scale-120 w-full"> <script type="module" src="/sandia/sandia-bundle/SectionSandia.astro_astro_type_script_index_0_lang.Bf6W2bBu.js"></script> </section> <section id="solutions-web" data-section="section-3" class="section-3 | relative z-10 bg-gray-950 min-h-screen | max-sm:h-auto!"> <section class="md:sticky top-0 overflow-hidden"> <div class="p-4 md:p-10 flex flex-col md:flex-row gap-4 md:gap-16 md:justify-end"> <div class="w-full md:w-[58%] md:self-start md:my-10"> <div data-project class="overflow-y-auto relative z-50 space-y-10 perspective-[600px] origin-center h-full md:h-[80vh] | max-sm:pb-20! max-sm:space-y-2" style="scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 200px;"> <div aria-labelledby="ContaPlex — Cloud SUNAT accounting" class="project group w-full h-100 bg-gray-950 grid relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">ContaPlex</p> </div> <p class="text-gray-50 text-body">Cloud accounting · SUNAT</p> </div> <a class="col-1 row-1 w-full h-100" href="/en/planes/#contaplex">  <img src="/sandia/pictures/projects/dgd-tile-contaplex.webp" aria-hidden="true" alt="ContaPlex" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover transition-opacity brightness-65 "> <span class="sr-only">View project Banana Azul Portfolio</span> </a> </div><div aria-labelledby="GestiónPlex — Logistics & inventory" class="project group w-full h-100 bg-gray-950 grid relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">GestiónPlex</p> </div> <p class="text-gray-50 text-body">Logistics, inventory and POS</p> </div> <a class="col-1 row-1 w-full h-100" href="/en/planes/#gestionplex">  <img src="/sandia/pictures/projects/dgd-tile-gestionplex.webp" aria-hidden="true" alt="GestiónPlex" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover transition-opacity brightness-65 "> <span class="sr-only">View project Studio San Rita</span> </a> </div><div aria-labelledby="SUNAT Invoicing" class="project group w-full h-100 bg-gray-950 grid relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">SUNAT Invoicing</p> </div> <p class="text-gray-50 text-body">Invoices, receipts, e-delivery notes</p> </div> <a class="col-1 row-1 w-full h-100" href="/en/planes/#facturacion">  <img src="/sandia/pictures/projects/dgd-tile-facturacion.webp" aria-hidden="true" alt="SUNAT Invoicing<sup class=&#34;align-super scale-50 origin-bottom-left -top-2 relative inline-block&#34; loading="lazy" decoding="async">®</sup>Solid Surface" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover transition-opacity brightness-65 "> <span class="sr-only">View project Corian&lt;sup class=&quot;align-super scale-50 origin-bottom-left -top-2 relative inline-block&quot;&gt;®&lt;/sup&gt;Solid Surface</span> </a> </div><div aria-labelledby="Restaurants — DGD Enterprise" class="project group w-full h-100 bg-gray-950 grid relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">Restaurants</p> </div> <p class="text-gray-50 text-body">Tables, tickets, pre-bills, delivery</p> </div> <a class="col-1 row-1 w-full h-100" href="/en/casos/railight-saas/">  <img src="/sandia/pictures/projects/dgd-tile-restaurantes.webp" aria-hidden="true" alt="Restaurants" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover transition-opacity brightness-65 "> <span class="sr-only">View project Railight</span> </a> </div><div aria-labelledby="Gas stations — DGD Enterprise" class="project group w-full h-100 bg-gray-950 grid relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">Gas stations</p> </div> <p class="text-gray-50 text-body">Islands, dispensers, vouchers, SCOP</p> </div> <a class="col-1 row-1 w-full h-100" href="/en/casos/de-la-tierra-al-plato/">  <img src="/sandia/pictures/projects/dgd-tile-grifos.webp" aria-hidden="true" alt="Gas stations" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover transition-opacity brightness-65 "> <span class="sr-only">View project De La Terre à L'Assiette</span> </a> </div><div aria-labelledby="Retail POS — DGD Enterprise" class="project group w-full h-100 bg-gray-950 grid relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">Retail · POS</p> </div> <p class="text-gray-50 text-body">Sales, inventory and barcode</p> </div> <a class="col-1 row-1 w-full h-100" href="/en/casos/arbol-sentidos/">  <img src="/sandia/pictures/projects/dgd-tile-comercio.webp" aria-hidden="true" alt="Retail POS" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover transition-opacity brightness-65 "> <span class="sr-only">View project Arbor et Sens</span> </a> </div> <div aria-labelledby="View more cases" class="last-project grid group w-full h-100 bg-gray-950 relative z-10 hover:[&>div>div]:translate-0 [&>div>div]:transition-all [&>div>div]:opacity-100 hover:[&_img]:opacity-40 hover:[&_video]:opacity-40"> <div class="absolute w-full h-full top-0 left-0 flex items-center justify-center z-30 pointer-events-none"><svg aria-hidden="true" class="c-svg_mountain_stroke_icon | group-hover:[&>path]:stroke-dashoffset-[0] stroke-gold-400" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 63L15.5 34L26 49L41.5 19L51.5 42L63 26" stroke-width="4" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130" stroke-linejoin="round" class="transition-all duration-500 ease-in-out"></path></svg></div> <div class="relative z-10 col-1 row-1 self-end bg-gray-950 p-3 px-16 -translate-x-12 translate-y-1 w-fit" style="clip-path: polygon(0 0, 90% 0%, 100% 100%, 0% 100%)"> <div class="flex items-center gap-x-4"> <p class="text-gold-400 title-h3">+ of projects</p> </div> </div> <a class="col-1 row-1 w-full h-100" href="/en/casos/"> <img src="/sandia/pictures/dgd-gallery-3.webp" alt="sandia-section-gallery" class="w-full h-full object-cover opacity-100 transition-opacity brightness-65" loading="lazy" decoding="async"> </a> </div> </div> <script type="module" src="/sandia/sandia-bundle/Gallery.astro_astro_type_script_index_0_lang.BuMLp9bi.js"></script> </div> <div class="w-full md:w-[42%] md:my-7 | max-sm:order-first"> <sandia-title> <div class="animate-web -title [&>p]:title-h1 user-select-text"> <p class="text-gray-50">your</p><p class="text-gray-50">presence</p><p class="text-gray-50">digital</p><p class="text-gold-400">at the summit</p> </div> </sandia-title> <div class="flex flex-col gap-5 my-10 [&_p]:text-gray-50 user-select-text | max-sm:my-0"> <sandia-text> <div class="text grid overflow-hidden max-w-md"> <div aria-hidden="true" class="animate-web -text | col-1 row-1 opacity-85 [&>p]:text-lead [&>p]:my-4 [&>p]:hyphens-none tracking-wide"> <p>
+For 20+ years, we have shaped the digital landscape through web applications, high-performance websites and exceptional immersive experiences. Our DNA: tailored support to guide
+          your strategic challenges with precision toward the highest peaks.
+</p> <p>
+We power our expertise with AI, deploying SUNAT automation, bank reconciliation and smart reporting to turn your data into a real growth lever.
+</p> </div> <div class="col-1 row-1 opacity-15 group [&>p]:text-lead [&>p]:my-4 [&>p]:hyphens-none tracking-wide"> <p>
+For 20+ years, we have shaped the digital landscape through web applications, high-performance websites and exceptional immersive experiences. Our DNA: tailored support to guide
+          your strategic challenges with precision toward the highest peaks.
+</p> <p>
+We power our expertise with AI, deploying SUNAT automation, bank reconciliation and smart reporting to turn your data into a real growth lever.
+</p> </div> </div> </sandia-text> </div> <div class="max-sm:my-4"> <astro-button class> <a id="button-yat9pzdp" data-handle-click="true" href="/en/contacto/" class="inline-flex items-center -translate-x-6 user-select-text group " rel="noopener noreferrer"> <p aria-hidden="true" class="grid content-center justify-center -rotate-45 left-7 bg-gray-950 relative z-10 transition-transform duration-300 group-hover:rotate-45 scale-[0.85] "> <span class="col-1 row-1 border-2 border-gold-400 w-9 h-9 transition-transform"></span> <span class="col-1 row-1 self-center mx-auto bg-gold-400  w-6 h-6"></span> </p> <p aria-hidden="true" class="relative left-1"> <svg width="19px" height="54px"> <path fill-rule="evenodd" stroke-width="2px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" class="fill-gray-50 stroke-gold-400" d="M15.876,50.977 L2.185,27.005 L15.876,1.742"></path> </svg> </p> <div> <p class="clip-path-inset-['20px_0_0_0'] inline-grid text-gray-50 group-hover:text-gold-400  transition-colors py-3.5 text-lg px-4 pl-6 border-gold-400 border-2 border-r-0 border-l-0  *:text-body *:font-quantico *:uppercase font-bold inline-block overflow-hidden "> <span class="row-1 col-1 whitespace-nowrap block transition-all group-hover:-translate-y-3.5 group-hover:skew-8 group-hover:scale-y-0 duration-350 clip-path-[inset(0_0_0_0)] group-hover:clip-path-[inset(0_0_25px_0)] ease-in-out">Start your project</span> <span aria-hidden="true" class="row-1 col-1 whitespace-nowrap block transition-all clip-path-[inset(25px_0_0_0)] group-hover:clip-path-[inset(0_0_0_0)] translate-y-3 duration-350 skew-8 group-hover:skew-0 group-hover:translate-y-0 ease-in-out">Start your project</span> </p> </div> <p aria-hidden="true" class="relative right-1"> <svg width="21px" height="54px"> <path fill-rule="evenodd" stroke-width="2px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" class="fill-gray-50 stroke-gold-400" d="M2.742,1.742 L17.796,25.876 L2.742,50.977 "></path> </svg> </p> </a> </astro-button>  </div> <script type="module" src="/sandia/sandia-bundle/Text.astro_astro_type_script_index_0_lang.DTy7Th93.js"></script> </div> </div> <div class="my-6 -translate-y-6"> <client-banner data-from-page="homepage" data-astro-cid-pskpqpnj="true"> <div class="c-clients-banner | banner whitespace-nowrap  -rotate-2 undefined" data-astro-cid-pskpqpnj> <div class="border-0 overflow-hidden border-gold-400 border-x-0 rotate-0 bg-gray-950 relative z-10" data-astro-cid-pskpqpnj> <div class="marquee-container  " data-astro-cid-pskpqpnj> <div class="marquee-track" data-astro-cid-pskpqpnj> <div class="marquee-content flex items-center" aria-hidden="true" data-astro-cid-pskpqpnj> <p class="text-gold-400 text-lead uppercase font-bold font-quantico font-stretch-150% inline-block user-select-text" data-astro-cid-pskpqpnj> Trust confirmed by our clients across Peru </p> </div> <div class="marquee-content flex items-center" aria-hidden="true" data-astro-cid-pskpqpnj> <p class="text-gold-400 text-lead uppercase font-bold font-quantico font-stretch-150% inline-block user-select-text" data-astro-cid-pskpqpnj> Trust confirmed by our clients across Peru </p> </div> <div class="marquee-content flex items-center" aria-hidden="true" data-astro-cid-pskpqpnj> <p class="text-gold-400 text-lead uppercase font-bold font-quantico font-stretch-150% inline-block user-select-text" data-astro-cid-pskpqpnj> Trust confirmed by our clients across Peru </p> </div> <div class="marquee-content flex items-center" aria-hidden="true" data-astro-cid-pskpqpnj> <p class="text-gold-400 text-lead uppercase font-bold font-quantico font-stretch-150% inline-block user-select-text" data-astro-cid-pskpqpnj> Trust confirmed by our clients across Peru </p> </div> </div> </div> </div> <div class=" bg-gray-950" data-astro-cid-pskpqpnj> <div class="logos-marquee-container" data-astro-cid-pskpqpnj> <div class="logos-track" data-astro-cid-pskpqpnj> <div class="logos-marquee-content flex gap-20 h-30 items-center [&>svg]:scale-75 | max-sm:gap-4" data-astro-cid-pskpqpnj><div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">Codeplex</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">Official Partner</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">ContaPlex</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">Accounting</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">GestiónPlex</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">Logistics · POS</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">SUNAT Invoicing</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">e-Invoicing</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">SUNAT</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">SIRE · PLE</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">Gas stations</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">Hydrocarbons</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">Restaurants</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">F&B · Delivery</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">Retail</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">POS · Sales</span>
+</div>
+<div class="mx-10 inline-flex flex-col items-center justify-center min-w-[160px] h-20 px-6 border border-gold-400/30 rounded-lg bg-gray-900/40">
+<span class="text-gray-50 font-quantico font-bold text-base tracking-widest uppercase">Warehouses</span>
+<span class="text-gold-400 text-xs tracking-widest uppercase mt-1">Multi-stock</span>
+</div></div> </div> </div> </div> </div> </client-banner>  <script type="module">class s extends HTMLElement{connectedCallback(){const n=this.querySelector(".logos-track");if(n){const t=n.querySelector(".logos-marquee-content");if(t){const e=t.cloneNode(!0);e.setAttribute("aria-hidden","true"),n.appendChild(e)}}const o=new IntersectionObserver(t=>{t.forEach(e=>{e.target.classList.contains("marquee-container")&&(e.isIntersecting?e.target.classList.add("in-viewport"):e.target.classList.remove("in-viewport"))})});document.querySelectorAll(".marquee-container").forEach(t=>{o.observe(t)})}}customElements.define("client-banner",s);</script> </div> <div inert class="hidden md:block"> <svg class="absolute bottom-80 -right-100 scale-100 mask-b-from-0% mask-b-to-80% opacity-30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1212px" height="642px"> <path fill-rule="evenodd" fill="rgb(231, 179, 102)" d="M1211.567,577.570 L1124.814,534.671 L1058.621,468.873 L1007.438,380.687 L1005.766,377.819 L941.876,273.947 L941.819,273.910 L875.903,162.097 L825.750,110.758 L825.154,109.890 L825.005,109.995 L824.213,109.184 L712.338,0.522 L711.897,0.093 L580.205,112.323 L580.101,112.389 L505.390,194.328 L370.776,334.705 L272.414,306.074 L181.108,364.372 L181.024,364.426 L111.209,439.946 L3.318,485.136 L3.916,486.561 L107.682,443.099 L37.543,502.566 L1.072,486.015 L0.433,487.422 L36.236,503.675 L32.756,506.625 L37.531,504.263 L37.685,504.333 L38.704,504.792 L81.889,510.826 L128.213,524.119 L130.594,524.807 L188.344,529.184 L192.306,529.026 L192.413,529.026 L192.419,529.022 L194.607,528.935 L195.673,529.600 L196.126,528.875 L250.940,526.702 L256.065,526.480 L312.752,534.399 L315.366,533.888 L315.515,533.888 L315.585,533.845 L391.995,518.881 L268.141,616.308 L268.619,616.915 L268.664,617.687 L414.616,609.210 L415.145,609.032 L579.582,629.848 L743.338,642.010 L852.506,635.061 L1211.344,579.027 L1211.224,578.263 L1211.567,577.570 ZM1208.695,577.875 L1129.578,590.230 L1060.412,547.772 L1057.015,544.585 L1123.138,535.182 L1123.902,535.946 L1208.695,577.875 ZM414.143,607.689 L272.324,615.925 L477.696,513.158 L414.143,607.689 ZM480.491,511.759 L480.550,511.729 L480.534,511.696 L480.567,511.646 L480.788,511.325 L481.358,510.275 L574.130,627.599 L416.073,607.590 L480.491,511.759 ZM519.874,434.286 L519.010,433.004 L400.149,513.093 L444.515,444.441 L446.645,440.578 L523.074,430.199 L481.094,507.513 L480.693,507.051 L479.522,508.063 L479.556,508.101 L398.282,516.217 L519.874,434.286 ZM193.833,358.082 L194.079,357.925 L193.965,358.162 L193.833,358.082 ZM194.262,359.165 L232.563,377.679 L232.266,378.240 L231.880,378.761 L231.960,378.820 L230.933,380.761 L138.366,451.398 L194.262,359.165 ZM274.866,309.216 L330.386,365.576 L326.935,368.207 L235.256,377.263 L234.679,376.984 L234.824,376.710 L274.866,309.216 ZM331.626,364.631 L276.781,308.955 L369.325,335.893 L331.626,364.631 ZM234.779,378.750 L234.975,378.844 L324.594,369.992 L274.306,408.325 L233.946,378.370 L233.956,378.352 L234.779,378.750 ZM264.609,415.724 L264.093,415.604 L263.948,416.228 L262.523,417.316 L217.541,439.990 L187.909,465.403 L232.140,381.785 L232.809,381.274 L232.574,380.965 L233.215,379.752 L273.026,409.301 L264.609,415.724 ZM229.208,384.022 L184.708,468.148 L184.533,468.298 L137.054,454.344 L229.208,384.022 ZM135.549,455.492 L182.431,469.291 L91.532,505.712 L133.197,456.943 L132.809,457.583 L135.549,455.492 ZM187.493,467.746 L218.321,441.328 L262.385,419.102 L140.392,513.404 L187.895,468.168 L187.493,467.746 ZM265.627,417.541 L322.337,430.532 L201.422,520.392 L265.627,417.541 ZM266.554,416.170 L371.171,336.431 L371.244,336.452 L501.084,201.049 L445.818,325.498 L396.108,311.289 L395.694,312.735 L395.321,312.516 L329.278,424.924 L324.703,428.774 L323.970,429.318 L266.554,416.170 ZM581.098,115.728 L660.610,96.008 L553.805,204.631 L581.098,115.728 ZM756.460,108.355 L757.638,111.550 L757.561,111.788 L663.663,94.130 L711.798,2.741 L756.460,108.355 ZM1053.610,543.508 L991.960,552.277 L939.971,504.844 L1010.119,502.702 L1053.610,543.508 ZM1012.297,502.636 L1088.087,500.322 L1121.765,533.815 L1055.570,543.229 L1012.297,502.636 ZM524.015,431.711 L524.619,430.597 L664.246,471.770 L665.060,473.134 L625.609,553.413 L524.015,431.711 ZM523.327,428.605 L447.830,438.857 L576.003,332.721 L523.855,428.760 L523.327,428.605 ZM395.842,312.822 L444.750,326.809 L441.427,330.559 L332.809,421.953 L396.655,313.300 L395.842,312.822 ZM618.781,214.555 L618.058,216.586 L504.920,335.322 L504.686,335.284 L504.854,334.981 L551.112,211.256 L618.781,214.555 ZM663.104,96.635 L736.637,251.540 L736.140,253.143 L622.956,213.247 L620.928,213.148 L662.811,95.608 L663.104,96.635 ZM738.801,256.077 L835.463,411.559 L837.097,413.051 L835.300,412.992 L703.868,368.212 L702.747,366.120 L737.118,255.128 L738.168,255.494 L738.626,255.710 L738.801,256.077 ZM665.327,470.475 L580.667,328.672 L582.423,328.468 L700.328,368.639 L667.947,467.260 L666.236,470.743 L665.327,470.475 ZM578.599,327.355 L507.018,335.663 L506.757,335.620 L616.782,220.165 L578.620,327.294 L578.599,327.355 ZM619.410,217.407 L620.615,216.143 L701.072,366.284 L700.798,367.166 L582.757,326.948 L582.592,326.892 L580.303,327.157 L619.410,217.407 ZM621.592,214.695 L622.548,214.743 L735.681,254.624 L701.717,364.200 L621.592,214.695 ZM579.199,330.074 L579.537,329.796 L663.078,469.812 L525.374,429.208 L579.199,330.074 ZM669.376,467.842 L701.805,369.142 L702.787,369.477 L704.365,372.414 L823.595,506.282 L670.768,472.079 L667.736,471.185 L669.376,467.842 ZM826.087,506.773 L705.642,371.521 L704.939,370.210 L834.910,414.492 L838.826,414.628 L936.122,503.413 L826.087,506.773 ZM737.582,253.652 L737.607,253.575 L737.656,253.678 L737.582,253.652 ZM664.370,96.008 L757.083,113.280 L737.325,249.382 L664.370,96.008 ZM503.452,334.336 L503.074,335.023 L447.784,326.060 L447.566,325.998 L549.386,211.456 L503.452,334.336 ZM446.683,327.356 L447.452,327.568 L502.283,336.457 L500.859,339.040 L381.562,446.479 L446.363,328.075 L446.683,327.356 ZM502.065,340.039 L505.460,336.974 L506.985,337.222 L578.022,328.979 L577.999,329.045 L577.979,329.082 L449.429,435.526 L502.065,340.039 ZM667.045,472.594 L670.380,473.576 L825.410,508.274 L897.794,565.670 L779.622,582.477 L778.309,581.655 L666.915,472.860 L667.045,472.594 ZM827.871,508.266 L937.763,504.911 L989.978,552.559 L899.897,565.371 L827.871,508.266 ZM938.329,503.346 L841.177,414.709 L885.718,416.252 L931.032,425.911 L936.061,433.217 L1008.521,501.203 L938.329,503.346 ZM885.906,414.723 L839.442,413.127 L836.721,410.651 L741.122,256.889 L830.570,299.136 L854.914,310.575 L866.106,331.589 L929.764,424.068 L885.906,414.723 ZM831.230,297.737 L739.779,254.543 L738.296,251.424 L758.464,114.025 L758.464,114.025 L853.700,308.296 L831.230,297.737 ZM660.051,98.783 L619.311,213.069 L551.676,209.756 L552.216,208.455 L660.051,98.783 ZM449.100,321.913 L503.879,198.565 L503.589,198.436 L504.946,197.021 L504.848,197.332 L547.856,210.851 L449.100,321.913 ZM325.924,429.766 L326.932,428.918 L326.479,429.688 L326.341,429.861 L325.924,429.766 ZM330.463,425.946 L442.503,331.664 L442.858,331.264 L379.662,446.750 L328.206,430.288 L327.946,430.229 L330.463,425.946 ZM327.799,431.779 L378.871,448.120 L378.281,448.887 L253.519,523.829 L326.938,431.583 L327.799,431.779 ZM498.576,343.182 L446.195,438.195 L444.688,439.283 L382.655,447.707 L382.550,447.674 L498.576,343.182 ZM575.918,627.366 L482.612,509.351 L483.948,509.218 L623.723,556.496 L576.250,626.947 L575.918,627.366 ZM484.285,507.699 L484.127,507.644 L482.709,507.786 L523.221,433.173 L624.821,554.868 L624.616,555.171 L484.285,507.699 ZM628.013,556.293 L626.692,554.711 L666.200,474.316 L777.276,582.807 L774.974,583.130 L628.013,556.293 ZM899.459,566.989 L961.809,616.429 L859.353,632.429 L781.643,583.743 L899.459,566.989 ZM901.562,566.690 L991.456,553.907 L1004.124,565.468 L1064.728,600.357 L963.888,616.105 L901.562,566.690 ZM1005.104,564.269 L993.439,553.625 L1055.054,544.863 L1059.413,548.953 L1127.223,590.598 L1067.166,599.977 L1005.104,564.269 ZM1086.577,498.820 L1010.699,501.137 L937.288,432.270 L933.232,426.380 L1046.136,450.445 L1057.334,469.739 L1086.577,498.820 ZM1045.088,448.640 L931.964,424.537 L867.426,330.787 L857.247,311.671 L1006.219,381.672 L1045.088,448.640 ZM1004.855,379.321 L856.033,309.392 L759.808,113.586 L940.653,274.997 L1004.391,378.523 L1004.855,379.321 ZM938.065,271.483 L760.526,112.636 L760.526,112.636 L824.812,112.011 L874.731,163.101 L938.065,271.483 ZM823.724,110.897 L759.312,111.398 L757.638,107.655 L713.277,3.590 L823.121,110.280 L823.724,110.897 ZM709.068,3.758 L662.021,93.934 L580.967,113.924 L580.674,114.604 L580.393,114.487 L581.148,113.555 L709.068,3.758 ZM579.458,115.642 L550.905,207.581 L549.399,209.116 L549.011,209.552 L505.889,196.037 L506.549,195.349 L579.458,115.642 ZM272.655,307.754 L275.339,308.536 L274.951,308.918 L273.688,308.170 L233.475,375.954 L233.287,376.311 L194.584,357.603 L272.655,307.754 ZM182.024,365.622 L192.651,358.837 L135.117,453.775 L132.162,452.906 L112.029,441.278 L112.116,441.241 L182.024,365.622 ZM110.890,442.406 L131.469,454.291 L133.723,454.955 L43.381,499.642 L110.890,442.406 ZM39.369,503.354 L129.678,458.680 L88.436,506.952 L82.404,509.369 L82.203,509.316 L39.369,503.354 ZM84.836,510.061 L86.271,509.487 L86.192,509.579 L87.369,510.585 L89.364,508.249 L182.840,470.845 L128.497,522.595 L84.836,510.061 ZM130.946,523.298 L130.343,523.125 L260.886,422.216 L198.020,522.920 L191.872,527.500 L188.370,527.639 L130.946,523.298 ZM195.762,526.537 L195.245,527.366 L194.613,527.391 L195.762,526.537 ZM199.164,524.009 L324.323,430.986 L325.273,431.203 L251.737,523.585 L252.640,524.305 L250.742,525.156 L197.115,527.292 L199.164,524.009 ZM312.708,532.832 L256.141,524.942 L254.554,525.005 L375.699,452.244 L316.805,528.807 L318.032,529.750 L379.306,450.077 L381.095,448.983 L381.219,448.872 L382.513,449.287 L442.026,441.205 L319.885,529.400 L315.014,532.380 L312.708,532.832 ZM319.367,531.528 L320.741,530.686 L444.434,441.389 L443.189,443.648 L397.227,514.765 L394.662,516.783 L319.367,531.528 ZM396.217,518.054 L397.019,517.892 L479.957,509.616 L479.476,510.509 L479.448,510.552 L275.075,612.820 L395.325,518.229 L396.217,518.054 ZM579.736,628.309 L577.379,628.011 L577.497,627.860 L625.291,557.026 L627.223,557.678 L745.744,637.648 L749.569,640.063 L743.345,640.467 L579.736,628.309 ZM852.336,633.525 L752.195,639.893 L746.588,636.353 L631.083,558.419 L774.819,584.675 L774.941,584.696 L779.296,584.077 L857.021,632.793 L852.336,633.525 Z"></path> </svg> </div> </section> </section> <section id="gestion-administrative" data-section="section-4" class="section-4 | relative z-10 bg-gold-400 h-[400vh] pb-25"> <div class="grid items-end -translate-y-1 mix-blend-darken relative z-max"> <svg class="col-1 row-1 mx-auto fill-gray-950 w-2/3 min-h-30 max-h-[200px] | max-md:w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1073.765 171.765" preserveAspectRatio="xMidYMin meet"> <path d="M1.417 0H1072.05L926.132 169.673H130.368z"></path> </svg> <svg class="col-1 row-1 mx-auto" xmlns="http://www.w3.org/2000/svg" width="763" height="112"> <path fill-rule="evenodd" class="fill-gold-400 translate-y-0.5" d="M.35 111.239 78.4 43.37l47.508 3.394L156.449 28.1l42.418 15.27 22.058-5.09 23.754-10.18L283.703.952l33.935 30.541h23.754l20.361 22.057 39.024 3.394 27.148-25.451 71.263 10.18 30.541-11.877 20.36-16.967 55.992 27.147 33.935 11.878 23.754-8.484 35.631 1.697 18.664 16.967 44.115 47.508z"></path> </svg> </div> <div class="w-full h-fit sticky top-1/2 mt-[25%] mb-16"> <div class="absolute z-90 top-0 left-0 w-full -translate-y-[45%] scale-100 pointer-events-none overflow-x-clip mix-blend-multiply mask-b-from-50% mask-b-to-75%"> <div class="grid scale-125 translate-x-[3%]"> <svg class="row-1 col-1 fill-transparent relative z-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 81.65"> <polygon class="line stroke-gold-200" stroke-width="0.3px" points="3.47 62.66 53.29 12.83 64.72 24.25 88.26 .71 126.44 38.89 111.92 53.4 88.84 30.31 63.81 55.34 52.95 44.49 16.49 80.94 .72 65.17 3.47 62.66"></polygon> </svg> </div> </div> <div class="relative z-20 flex flex-col justify-center items-center h-full -translate-y-38.5 | max-sm:-translate-y-20"> <div class="md:animate-web md:-title user-select-text text-left w-fit"> <h2 class="text-gray-950 title-h1">your projects</h2> <h2 class="text-gray-50 title-h1">to the summit!</h2> </div> <div class="text md:animate-web md:-text text-center"> <h2 class="title-h3 my-4 w-fit max-w-3/4 mx-auto text-gray-950 user-select-text | max-sm:text-leading max-sm:max-w-full"> DGD Enterprise turns your ideas into innovative, efficient and secure solutions </h2> </div> </div> <script type="module" src="/sandia/sandia-bundle/Text.astro_astro_type_script_index_0_lang.CZKjOHhr.js"></script> <div class="pointer-events-none gallery w-full absolute z-40 top-0 -translate-y-1/2 overflow-hidden" data-astro-cid-ug3ymvrb> <div class="translate-x-full w-full" data-astro-cid-ug3ymvrb> <div class="flex gap-5 w-full" data-astro-cid-ug3ymvrb> <div class="min-w-[calc(100vw_/_3)] h-[70vh] md:h-[80vh] max-h-175 bg-gray-950 backface-hidden p-10 pointer-events-auto relative | max-sm:min-w-screen!" style="clip-path: polygon(0 0, 90% 0%, 100% 10%, 100% 70%, 100% 100%, 0% 100%, 0% 100%, 0% 30%);" data-astro-cid-ug3ymvrb> <div class="relative z-40 flex flex-col h-full transition-all duration-400 ease-[cubic-bezier(0.22, 1, 0.36, 1)]" style="clip-path: inset(0 0 0 0); opacity:0.5; transform: translateY(35%); transform-origin: bottom center;" data-astro-cid-ug3ymvrb> <div class="flex-2" data-astro-cid-ug3ymvrb></div> <img src="/sandia/pictures/cambiaesteicono-libro.webp" srcset="/sandia/pictures/cambiaesteicono-libro.webp 300w, /sandia/pictures/cambiaesteicono-libro.webp 600w" loading="lazy" alt="DGD helmet" style="--fit: cover; --pos: center; animation-delay: 2200ms !important;" data-astro-cid-ug3ymvrb="true" decoding="async" fetchpriority="auto" sizes="(min-width: 300px) 300px, 100vw" data-astro-image="constrained" width="300" height="300" class="mx-auto mb-[3vh] w-[20vh] animate-levitateSlow | max-sm:w-[15vh] max-sm:filter-none!">   <h3 class="user-select-text title-h3 font-bold text-gold-400 my-4 text-balance max-w-1/2" data-astro-cid-ug3ymvrb>Creativity at the summit</h3> <p class="text-gray-50 text-body user-select-text text-balance" data-astro-cid-ug3ymvrb>We design software experiences where strategy and imagination meet. Every project becomes a place for innovation, built to make a mark and boost your business. Technology, SUNAT automation and business vision come together to deliver solutions that inspire and perform.</p> </div> </div><div class="min-w-[calc(100vw_/_3)] h-[70vh] md:h-[80vh] max-h-175 bg-gray-950 backface-hidden p-10 pointer-events-auto relative | max-sm:min-w-screen!" style="clip-path: polygon(0 0, 90% 0%, 100% 10%, 100% 70%, 100% 100%, 0% 100%, 0% 100%, 0% 30%);" data-astro-cid-ug3ymvrb> <div class="relative z-40 flex flex-col h-full transition-all duration-400 ease-[cubic-bezier(0.22, 1, 0.36, 1)]" style="clip-path: inset(0 0 0 0); opacity:0.5; transform: translateY(35%); transform-origin: bottom center;" data-astro-cid-ug3ymvrb> <div class="flex-2" data-astro-cid-ug3ymvrb></div>  <img src="/sandia/pictures/cambiaesteicono-infinity.webp" srcset="/sandia/pictures/cambiaesteicono-infinity.webp 300w, /sandia/pictures/cambiaesteicono-infinity.webp 600w" loading="lazy" alt="DGD helmet" data-astro-cid-ug3ymvrb="true" decoding="async" fetchpriority="auto" sizes="(min-width: 300px) 300px, 100vw" style="--fit: cover; --pos: center;" data-astro-image="constrained" width="300" height="300" class="mx-auto mb-[3vh] w-[28vh] animate-levitateSlow | max-sm:w-[23vh] max-sm:filter-none!">  <h3 class="user-select-text title-h3 font-bold text-gold-400 my-4 text-balance max-w-1/2" data-astro-cid-ug3ymvrb>Custom software</h3> <p class="text-gray-50 text-body user-select-text text-balance" data-astro-cid-ug3ymvrb>We build business software like ascents toward peak performance. Every project is a new route to the summit: precise code, solid architecture, smooth experience. Our solutions combine sturdiness and elegance to take your company higher.</p> </div> </div><div class="min-w-[calc(100vw_/_3)] h-[70vh] md:h-[80vh] max-h-175 bg-gray-950 backface-hidden p-10 pointer-events-auto relative | max-sm:min-w-screen!" style="clip-path: polygon(0 0, 90% 0%, 100% 10%, 100% 70%, 100% 100%, 0% 100%, 0% 100%, 0% 30%);" data-astro-cid-ug3ymvrb> <div class="relative z-40 flex flex-col h-full transition-all duration-400 ease-[cubic-bezier(0.22, 1, 0.36, 1)]" style="clip-path: inset(0 0 0 0); opacity:0.5; transform: translateY(35%); transform-origin: bottom center;" data-astro-cid-ug3ymvrb> <div class="flex-2" data-astro-cid-ug3ymvrb></div>   <img src="/sandia/pictures/cambiaesteicono-calculadora.webp" srcset="/sandia/pictures/cambiaesteicono-calculadora.webp 300w, /sandia/pictures/cambiaesteicono-calculadora.webp 600w" loading="lazy" alt="DGD helmet" style="--fit: cover; --pos: center; animation-delay: 1200ms !important;" data-astro-cid-ug3ymvrb="true" decoding="async" fetchpriority="auto" sizes="(min-width: 300px) 300px, 100vw" data-astro-image="constrained" width="300" height="300" class="mx-auto mb-[3vh] w-[20vh] animate-levitateSlow | max-sm:w-[15vh] max-sm:filter-none!"> <h3 class="user-select-text title-h3 font-bold text-gold-400 my-4 text-balance max-w-1/2" data-astro-cid-ug3ymvrb>Expertise & innovation</h3> <p class="text-gray-50 text-body user-select-text text-balance" data-astro-cid-ug3ymvrb>DGD Enterprise blends human expertise with technological power. Audit, optimization and AI integration are part of our approach to strengthen your operations and grow your business, always guided by innovation.</p> </div> </div> </div> </div> <div class="c-mobile-scroll-svg | mobile-only text-center absolute top-0 -left-5 opacity-0 transition-all duration-300" data-astro-cid-ug3ymvrb> <svg width="100" height="160" viewBox="0 0 100 160" xmlns="http://www.w3.org/2000/svg" class="mx-auto scale-75 origin-center" data-astro-cid-ug3ymvrb> <!-- Définitions pour les styles et masques --> <defs data-astro-cid-ug3ymvrb> <clipPath id="screenMask" data-astro-cid-ug3ymvrb> <rect x="25" y="10" width="50" height="90" rx="10" data-astro-cid-ug3ymvrb></rect> </clipPath> </defs> <!-- Silhouette du Smartphone (Épurée) --> <rect x="25" y="10" width="50" height="90" rx="10" class="stroke-gold-200 fill-gray-950" stroke-width="1.5" data-astro-cid-ug3ymvrb></rect> <!-- Encoche minimale --> <circle cx="50" cy="16" r="1" class="fill-gold-400" data-astro-cid-ug3ymvrb></circle> <!-- Zone de contenu (Masquée) --> <g clip-path="url(#screenMask)" data-astro-cid-ug3ymvrb> <g opacity="0.4" data-astro-cid-ug3ymvrb> <!-- Lignes abstraites (Contenu) --> <line x1="32" y1="30" x2="68" y2="30" class="stroke-gold-600" stroke-width="2" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <line x1="32" y1="40" x2="55" y2="40" class="stroke-gold-400" stroke-width="1.5" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <line x1="32" y1="55" x2="68" y2="55" class="stroke-gold-600" stroke-width="2" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <line x1="32" y1="65" x2="60" y2="65" class="stroke-gold-400" stroke-width="1.5" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <line x1="32" y1="80" x2="68" y2="80" class="stroke-gold-600" stroke-width="2" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <line x1="32" y1="90" x2="50" y2="90" class="stroke-gold-400" stroke-width="1.5" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <line x1="32" y1="105" x2="68" y2="105" class="stroke-gold-600" stroke-width="2" stroke-linecap="round" data-astro-cid-ug3ymvrb></line> <!-- Animation de montée du contenu --> <animateTransform attributeName="transform" type="translate" values="0 0; 0 -25" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95" data-astro-cid-ug3ymvrb></animateTransform> </g> </g> <circle cx="50" cy="35" r="4" class="fill-gold-400" opacity="0" data-astro-cid-ug3ymvrb> <animate attributeName="cy" values="75;35" dur="2s" repeatCount="indefinite" calcMode="spline☺" keySplines="0.45 0.05 0.55 0.95" data-astro-cid-ug3ymvrb></animate> <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.2;0.8;1" dur="2s" repeatCount="indefinite" data-astro-cid-ug3ymvrb></animate> <animate attributeName="r" values="3.5;4.5;4" dur="2s" repeatCount="indefinite" data-astro-cid-ug3ymvrb></animate> </circle> </svg> </div> </div> <script type="module" src="/sandia/sandia-bundle/Gallery.astro_astro_type_script_index_0_lang.Dqvb8jWk.js"></script>  <div class="my-24 translate-y-8"></div> <div class="absolute z-10 top-0 left-0 w-full -translate-y-[45%] scale-100 pointer-events-none overflow-x-clip"> <div class="grid scale-125 translate-x-[3%]"> <svg class="row-1 col-1 fill-gold-400 scale-95 relative z-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125.72 80.23"><path d="m2.75 61.95 49.82-49.83L64 23.54 87.54 0l38.18 38.18-14.52 14.51L88.12 29.6 63.09 54.63 52.23 43.78 15.77 80.23 0 64.46z"></path></svg> <svg class="row-1 col-1 fill-gold-400 relative z-10 mask-b-from-50% mask-b-to-75%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 81.65"> <polygon class="line stroke-gold-200" stroke-width="0.3px" points="3.47 62.66 53.29 12.83 64.72 24.25 88.26 .71 126.44 38.89 111.92 53.4 88.84 30.31 63.81 55.34 52.95 44.49 16.49 80.94 .72 65.17 3.47 62.66"></polygon> </svg> </div> </div> </div> <script type="module" src="/sandia/sandia-bundle/SectionGae.astro_astro_type_script_index_0_lang.Dmsu70W2.js"></script> </section> <section data-section="section-5" class="section-5 | relative z-10 bg-gray-50"> <div class="w-full px-4 md:px-10 lg:px-20 py-24"> <div class="max-w-3xl mx-auto"> <h2 class="title-h3 text-gray-950 font-quantico font-bold uppercase mb-12 user-select-text">
+Frequently <span class="text-gold-400">questions</span> </h2> <dl class="space-y-0 divide-y divide-gray-200"> <div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-0"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">What is DGD Enterprise?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-0" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">DGD Enterprise is a Lima-based company, official Codeplex partner with over 20 years implementing business software. We serve Peruvian SMBs with ContaPlex (accounting), GestiónPlex (logistics) and SUNAT Electronic Invoicing.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-1"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">What services does DGD Enterprise offer?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-1" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">DGD Enterprise offers ContaPlex (cloud accounting) implementation, GestiónPlex (logistics, inventory and POS), SUNAT e-invoicing, custom software for your industry and full digital transformation support.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-2"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">Sandia intervient-elle exclusivement en Lima et in Lima ?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-2" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">DGD Enterprise's heart beats in Santiago de Surco, serving SMBs across Lima, Arequipa, Trujillo, Chiclayo, Cusco and Piura. We support digital transformation for both local businesses and large accounts, throughout Peru and internationally. We combine Andean rigor with global vision to drive projects to every corner of the country.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-3"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">How does DGD Enterprise integrate AI in web projects?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-3" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">DGD Enterprise integrates SUNAT automation, automatic bank reconciliation and real-time reporting directly into ContaPlex and GestiónPlex. Each deployment is designed to reduce manual tasks and turn your data into business decisions.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-4"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">How long does it take to build a website with DGD Enterprise?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-4" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">Timeline varies by complexity: a standard ContaPlex or SUNAT Invoicing deployment takes 7 to 14 days. A full rollout with migration and training takes 4 to 8 weeks. DGD accompanies every step of the project.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-5"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">What is the difference between a showcase site and a web application?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-5" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">ContaPlex focuses on accounting and SUNAT electronic books. GestiónPlex covers operations: inventory, POS, restaurants and mobile app. DGD deploys both separately or integrated based on your business.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-6"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">How much does building a website cost?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-6" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">Codeplex plans deployed by DGD Enterprise start from S/ 0 (free up to 20K documents) for ContaPlex and S/ 100/month for GestiónPlex. Local Lima implementation, migration and training included. No hidden contracts or surprise costs.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-7"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">Can I add a chatbot or AI to my existing website?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-7" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">Yes. DGD Enterprise integrates accounting automation, Peruvian bank reconciliation and live reporting inside ContaPlex and GestiónPlex. If you have an existing system, we handle the full data migration — customers, suppliers, stock and balances.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-8"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">Can DGD Enterprise build an online store or e-commerce site?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-8" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">Yes. GestiónPlex includes POS module, e-commerce and online store integrated with inventory. Unlike generic solutions, everything syncs with ContaPlex and SUNAT electronic invoicing — no double entry.</p> </dd> </div><div class="faq-item group py-6"> <dt> <button class="faq-trigger w-full flex items-start justify-between text-left gap-4 cursor-pointer" aria-expanded="false" aria-controls="faq-answer-9"> <span class="text-gray-950 font-semibold text-lead leading-snug user-select-text">What is an AI agent and how can it help my company?</span> <span aria-hidden="true" class="faq-icon shrink-0 w-6 h-6 text-gray-950 transition-transform duration-300 mt-0.5"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 5v14M5 12h14"></path> </svg> </span> </button> </dt> <dd id="faq-answer-9" class="faq-answer overflow-hidden max-h-0 transition-[max-height] duration-300 ease-in-out"> <p class="text-gray-700 text-body leading-relaxed pt-4 user-select-text">SUNAT automation generates, validates and submits your electronic books (PLE, SIRE, RVIE, RCE) with no manual intervention. For Peruvian SMBs it means complying with SUNAT in minutes, not days, and eliminating the risk of fines from errors or omissions.</p> </dd> </div> </dl> <div class="mt-12 text-center"> <astro-button class> <a id="button-569d1zru" data-handle-click="true" href="/en/contacto/" class="inline-flex items-center -translate-x-6 user-select-text group " rel="noopener noreferrer"> <p aria-hidden="true" class="grid content-center justify-center -rotate-45 left-7 bg-gray-50 relative z-10 transition-transform duration-300 group-hover:rotate-45 scale-[0.85] "> <span class="col-1 row-1 border-2 border-gold-400 w-9 h-9 transition-transform"></span> <span class="col-1 row-1 self-center mx-auto bg-gold-400  w-6 h-6"></span> </p> <p aria-hidden="true" class="relative left-1"> <svg width="19px" height="54px"> <path fill-rule="evenodd" stroke-width="2px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" class="fill-gray-50 stroke-gold-400" d="M15.876,50.977 L2.185,27.005 L15.876,1.742"></path> </svg> </p> <div> <p class="clip-path-inset-['20px_0_0_0'] inline-grid text-gray-950 group-hover:text-gold-400  transition-colors py-3.5 text-lg px-4 pl-6 border-gold-400 border-2 border-r-0 border-l-0  *:text-body *:font-quantico *:uppercase font-bold inline-block overflow-hidden "> <span class="row-1 col-1 whitespace-nowrap block transition-all group-hover:-translate-y-3.5 group-hover:skew-8 group-hover:scale-y-0 duration-350 clip-path-[inset(0_0_0_0)] group-hover:clip-path-[inset(0_0_25px_0)] ease-in-out">Get in touch</span> <span aria-hidden="true" class="row-1 col-1 whitespace-nowrap block transition-all clip-path-[inset(25px_0_0_0)] group-hover:clip-path-[inset(0_0_0_0)] translate-y-3 duration-350 skew-8 group-hover:skew-0 group-hover:translate-y-0 ease-in-out">Get in touch</span> </p> </div> <p aria-hidden="true" class="relative right-1"> <svg width="21px" height="54px"> <path fill-rule="evenodd" stroke-width="2px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" class="fill-gray-50 stroke-gold-400" d="M2.742,1.742 L17.796,25.876 L2.742,50.977 "></path> </svg> </p> </a> </astro-button>  </div> </div> </div> <script type="module">const n=document.querySelectorAll(".faq-trigger");n.forEach(e=>{e.addEventListener("click",()=>{const s=e.closest(".faq-item"),t=s.querySelector(".faq-answer"),r=s.querySelector(".faq-icon"),c=e.getAttribute("aria-expanded")==="true";n.forEach(a=>{if(a!==e){a.setAttribute("aria-expanded","false");const o=a.closest(".faq-item"),l=o.querySelector(".faq-answer"),i=o.querySelector(".faq-icon");l.style.maxHeight="0px",i.style.transform="rotate(0deg)"}}),c?(e.setAttribute("aria-expanded","false"),t.style.maxHeight="0px",r.style.transform="rotate(0deg)"):(e.setAttribute("aria-expanded","true"),t.style.maxHeight=t.scrollHeight+"px",r.style.transform="rotate(45deg)")})});</script> </section> <section data-section="section-6" class="section-6 | relative z-10 bg-gold-400 h-dvh"> <div class="section-5_wrapper relative w-full h-full" data-astro-cid-pppfwv7c> <astro-island uid="2nj1u" component-url="/sandia/sandia-bundle/Canvas.C6mFi8yF.js" component-export="CanvasContact" renderer-url="/sandia/sandia-bundle/client.B27DGuqd.js" props="{&quot;data-astro-cid-pppfwv7c&quot;:[0,true]}" ssr client="only" opts="{&quot;name&quot;:&quot;CanvasContact&quot;,&quot;value&quot;:&quot;react&quot;}"></astro-island> <div class="pointer-events-none relative z-10 h-full flex items-center justify-end px-6 md:px-16 lg:px-24" data-astro-cid-pppfwv7c> <div class="w-full md:w-1/2 lg:w-2/5 flex flex-col gap-2" data-astro-cid-pppfwv7c> <p class="text-eyebrow font-quantico uppercase text-gold-100 tracking-widest" data-astro-cid-pppfwv7c>Contact</p> <sandia-contact-title data-astro-cid-pppfwv7c="true"> <div class="animate-contact -title [&>p]:title-h1 user-select-text [&>p]:text-balance" data-astro-cid-pppfwv7c> <p class="text-gold-100" data-astro-cid-pppfwv7c>Let's talk</p> <p class="text-gold-100" data-astro-cid-pppfwv7c>of your</p> <p class="text-gold-400" data-astro-cid-pppfwv7c>project</p> </div> </sandia-contact-title> <ul class="w-fit flex flex-col gap-4 pointer-events-auto my-12" data-astro-cid-pppfwv7c> <li data-astro-cid-pppfwv7c> <a href="mailto:contacto@dgd-enterprise.pe" class="group flex items-center gap-4 w-fit" data-astro-cid-pppfwv7c> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold-400 shrink-0" data-astro-cid-pppfwv7c> <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" data-astro-cid-pppfwv7c></path><rect x="2" y="4" width="20" height="16" rx="2" data-astro-cid-pppfwv7c></rect> </svg> <span class="title-h3 lowercase text-gold-100 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 group-hover:after:w-full group-hover:text-gold-400 transition-colors duration-300" data-astro-cid-pppfwv7c>contacto@dgd-enterprise.pe</span> </a> </li> <li data-astro-cid-pppfwv7c> <a href="tel:+5117489999" class="group flex items-center gap-4 w-fit" data-astro-cid-pppfwv7c> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold-400 shrink-0" data-astro-cid-pppfwv7c> <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" data-astro-cid-pppfwv7c></path> </svg> <span class="title-h3 text-gold-100 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 group-hover:after:w-full group-hover:text-gold-400 transition-colors duration-300" data-astro-cid-pppfwv7c>+51 1 748 9999</span> </a> </li> <li class="flex gap-2 my-2" data-astro-cid-pppfwv7c> <a aria-label="View my LinkedIn profile (opens in a new tab)" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/banana-azul/" class="group flex items-center gap-2 w-fit bg-gray-950 px-4 py-2 rounded-md transition-colors duration-300 | hover:bg-gold-400" data-astro-cid-pppfwv7c> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" xml:space="preserve" width="20" height="20" class="fill-gold-400 shrink-0 | group-hover:fill-gray-950" data-astro-cid-pppfwv7c><path d="M.134 6.485V20h4.865V6.485zm3.784 12.434H1.215V7.566h2.703zM2.515 0C1.161 0 .177.937.177 2.228c0 1.27.986 2.227 2.294 2.227.685 0 1.277-.224 1.712-.647.419-.408.649-.969.649-1.593C4.801.911 3.849 0 2.515 0m.914 3.034c-.229.223-.56.341-.958.341-.714 0-1.213-.471-1.213-1.146 0-.686.505-1.147 1.257-1.147.745 0 1.219.445 1.235 1.148 0 .317-.114.602-.322.805m11.386 3.452c-1.531 0-2.528.474-3.16.976l-.091-.978H7.162V20h4.325v-7.1c0-.289.125-.89.188-1.025.443-.956 1.057-.956 2.019-.956 1.056 0 1.983.998 1.983 2.179V20h4.19v-7.622c0-4.048-2.612-5.891-5.052-5.891m3.97 12.432h-2.027v-5.821c0-1.767-1.42-3.26-3.062-3.26-1.047 0-2.253 0-2.986 1.581-.154.33-.304 1.091-.304 1.481v6.019H8.244V7.566h2.342l.163 1.622h.861l.158-.256c.254-.41 1.048-1.363 3.047-1.363 1.919 0 3.97 1.505 3.97 4.81z" data-astro-cid-pppfwv7c></path></svg> </a> <a aria-label="View my X profile (opens in a new tab)" target="_blank" rel="noopener noreferrer" href="https://x.com/s_azul" class="group flex items-center gap-2 w-fit bg-gray-950 px-4 py-2 rounded-md transition-colors duration-300 | hover:bg-gold-400" data-astro-cid-pppfwv7c> <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 23 23" class="fill-gold-400 shrink-0 translate-0.5 | group-hover:fill-gray-950" data-astro-cid-pppfwv7c><path d="M11.396 8.851 16.861 2.5h-1.295l-4.744 5.515L7.031 2.5h-4.37l5.731 8.339L2.661 17.5h1.295l5.01-5.824 4.003 5.824h4.371zm-1.773 2.062-.581-.831-4.618-6.607h1.989l3.728 5.332.581.831 4.846 6.931h-1.989z" data-astro-cid-pppfwv7c></path></svg> </a> </li> </ul> <p class="text-eyebrow font-bold text-gold-100 uppercase my-8" data-astro-cid-pppfwv7c>Santiago de Surco · Lima · Perú</p> <p class="text-eyebrow text-gold-400 opacity-70 -mt-6 mb-8" data-astro-cid-pppfwv7c>Lima Sur · Lima · Perú</p> </div> </div> </div> <script type="module" src="/sandia/sandia-bundle/SectionContact.astro_astro_type_script_index_0_lang.Cc5gWEWZ.js"></script>  </section> <address class="sr-only not-italic">
+Sandia, studio web créatif — Av. La Encalada 1257, of. 802, 15023 Santiago de Surco, Lima, Perú.
+      Création de ContaPlex, GestiónPlex and SUNAT invoicing for indépendants et entreprises in Peru and internationally.
+      Territoires desservis : Lima, Lima Sur, arc lémanique, Lima, Chambéry — Perú : Arequipa, Trujillo, Cusco, Piura, Chiclayo — Perú entière : Paris, Lyon, Marseille, Bordeaux, Toulouse, Nantes, Lille, Strasbourg, Grenoble, Nice.
+      contacto@dgd-enterprise.pe — +51 1 748 9999
+</address> </main>  <sandia-footer> <footer class="fixed w-full z-0 bottom-0 left-0 "> <div class="min-h-62 bg-gray-950 content-center | max-sm:py-8"> <div class="p-6 md:p-10 flex flex-col md:flex-row gap-8 md:gap-0"> <div class="w-full md:w-1/3"> <p class="title-h3 text-gold-400">DGD ENTERPRISE</p> <p class="title-h3 text-gray-50">lima / peru</p> <p class="title-h3 text-gray-50">peru</p> </div> <div class="flex-1 flex gap-6 md:gap-10 justify-start md:justify-end flex-wrap"> <ul class="text-gold-400 [&_a]:text-lead [&_a]:font-quantico [&_a]:uppercase *:-ml-2"> <li> <span class="text-lead font-bold text-gray-50 mx-2">+</span> <a href="/en/" class="footer_link relative pt-1 decoration-gold-400 hover:text-gold-400 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full">home</a> </li> <li> <span class="text-lead font-bold text-gray-50 mx-2">+</span> <a href="/en/nosotros/" class="footer_link relative pt-1 decoration-gold-400 hover:text-gold-400 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full">sandia</a> </li> <li> <span class="text-lead font-bold text-gray-50 mx-2">+</span> <a href="/en/casos/" class="footer_link relative pt-1 decoration-gold-400 hover:text-gold-400 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full">cases</a> </li> <li> <span class="text-lead font-bold text-gray-50 mx-2">+</span> <a href="/en/contacto/" class="footer_link relative pt-1 decoration-gold-400 hover:text-gold-400 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full">contact</a> </li> </ul> <ul class="text-gold-400 text-xl font-quantico flex flex-col gap-1"> <li class="flex items-center gap-3"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-gray-50)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-icon lucide-phone translate-y-1"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> <a href="tel:+5117489999" class="relative pt-1 decoration-gold-400 hover:text-gold-400 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full">+51 1 748 9999</a> </li> <li class="flex items-center gap-3"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-gray-50)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-icon lucide-mail translate-y-1"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> <a href="mailto:contacto@dgd-enterprise.pe" class="relative pt-1 decoration-gold-400 hover:text-gold-400 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full">contacto@dgd-enterprise.pe</a> </li> <li class="flex gap-4 my-2"> <a aria-label="View my LinkedIn profile (opens in a new tab)" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/banana-azul/" class="group flex items-center gap-2 w-fit bg-gray-950"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" xml:space="preserve" width="20" height="20" class="fill-gold-400 shrink-0"><path d="M.134 6.485V20h4.865V6.485zm3.784 12.434H1.215V7.566h2.703zM2.515 0C1.161 0 .177.937.177 2.228c0 1.27.986 2.227 2.294 2.227.685 0 1.277-.224 1.712-.647.419-.408.649-.969.649-1.593C4.801.911 3.849 0 2.515 0m.914 3.034c-.229.223-.56.341-.958.341-.714 0-1.213-.471-1.213-1.146 0-.686.505-1.147 1.257-1.147.745 0 1.219.445 1.235 1.148 0 .317-.114.602-.322.805m11.386 3.452c-1.531 0-2.528.474-3.16.976l-.091-.978H7.162V20h4.325v-7.1c0-.289.125-.89.188-1.025.443-.956 1.057-.956 2.019-.956 1.056 0 1.983.998 1.983 2.179V20h4.19v-7.622c0-4.048-2.612-5.891-5.052-5.891m3.97 12.432h-2.027v-5.821c0-1.767-1.42-3.26-3.062-3.26-1.047 0-2.253 0-2.986 1.581-.154.33-.304 1.091-.304 1.481v6.019H8.244V7.566h2.342l.163 1.622h.861l.158-.256c.254-.41 1.048-1.363 3.047-1.363 1.919 0 3.97 1.505 3.97 4.81z"></path></svg> </a> <a aria-label="View my X profile (opens in a new tab)" target="_blank" rel="noopener noreferrer" href="https://x.com/s_azul" class="group flex items-center gap-2 w-fit bg-gray-950"> <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 20 20" class="fill-gold-400 shrink-0 translate-y-0.5"><path d="M11.396 8.851 16.861 2.5h-1.295l-4.744 5.515L7.031 2.5h-4.37l5.731 8.339L2.661 17.5h1.295l5.01-5.824 4.003 5.824h4.371zm-1.773 2.062-.581-.831-4.618-6.607h1.989l3.728 5.332.581.831 4.846 6.931h-1.989z"></path></svg> </a> </li> </ul> </div> </div> </div> <div class="min-h-12.5 bg-gold-400 relative"> <svg class="absolute -top-25 scale-50 origin-bottom-left" xmlns="http://www.w3.org/2000/svg" width="763" height="112"> <path fill-rule="evenodd" class="fill-gold-400" d="M.35 111.239 78.4 43.37l47.508 3.394L156.449 28.1l42.418 15.27 22.058-5.09 23.754-10.18L283.703.952l33.935 30.541h23.754l20.361 22.057 39.024 3.394 27.148-25.451 71.263 10.18 30.541-11.877 20.36-16.967 55.992 27.147 33.935 11.878 23.754-8.484 35.631 1.697 18.664 16.967 44.115 47.508z"></path> </svg> <div class="container mx-auto px-4 py-3 flex justify-center md:justify-end"> <div class="text-gray-950 *:text-eyebrow flex flex-wrap justify-center md:justify-end gap-x-2 gap-y-1 text-center"> <a href="/en/aviso-legal/" class="footer_link relative hover:text-gray-800 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 after:bg-gray-800 after:transition-all after:duration-300 hover:after:w-full">Legal notice</a> <span>|</span> <a href="/en/privacidad/" class="footer_link relative hover:text-gray-800 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 after:bg-gray-800 after:transition-all after:duration-300 hover:after:w-full">Privacy policy / Protection des données</a> <span>|</span> <span>© 2024 - 2026 DGD Enterprise. All rights reserved.</span> </div> </div> </div> </footer> </sandia-footer> <script type="module">class r extends HTMLElement{connectedCallback(){const e=this.querySelectorAll("a.footer_link")||[];e.length!==0&&e.forEach(t=>{t.addEventListener("click",o=>{o.preventDefault();const n=t.getAttribute("href");if(n){const i=new CustomEvent("transition",{detail:{href:n},bubbles:!0,composed:!0});this.dispatchEvent(i)}})})}}customElements.define("sandia-footer",r);</script> </section> <script type="module" src="/sandia/sandia-bundle/global-layout.astro_astro_type_script_index_0_lang.IN9J5_b7.js"></script><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f69b6094a11f51d',t:'MTc3NzkyMDgzNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script>
+  (function () {
+    if (!window.IntersectionObserver) return;
+    function setupCanvasPausing() {
+      const canvases = document.querySelectorAll('canvas');
+      if (!canvases.length) return;
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          // Pause animations on the canvas's containing astro-island when off-screen
+          var c = e.target;
+          if (!c.__pauseProps) {
+            c.__pauseProps = { originalAnimating: !e.isIntersecting };
+          }
+          if (!e.isIntersecting) {
+            c.style.willChange = 'auto';
+          } else {
+            c.style.willChange = 'transform';
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '100px' });
+      canvases.forEach(function (c) { io.observe(c); });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCanvasPausing);
+    } else {
+      setupCanvasPausing();
+    }
+    // Re-run when astro-islands hydrate (canvases created dynamically)
+    document.addEventListener('astro:hydrate', setupCanvasPausing);
+    setTimeout(setupCanvasPausing, 2500);
+  })();
+
+  // 4. Pause WebGL rendering completely when the tab is hidden.
+  document.addEventListener('visibilitychange', function () {
+    var canvases = document.querySelectorAll('canvas');
+    canvases.forEach(function (c) {
+      c.style.opacity = document.hidden ? '0' : '';
+    });
+  });
+
+  // 5. Reduce motion preference — honor user setting
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+  </script>
+  <style>
+    /* Reduced motion: stop heavy animations */
+    .reduce-motion canvas { display: none !important; }
+    .reduce-motion .marquee-track { animation: none !important; }
+    .reduce-motion * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    /* Always defer image rendering for off-screen content */
+    img[loading="lazy"] { content-visibility: auto; }
+  </style><!-- DGD nav -->
+<nav class="dgd-nav-wrap" aria-label="Main navigation">
+  <a href="/en/" class="dgd-nav-brand" aria-label="DGD Enterprise — Home">
+    <img src="/logo.png" alt="" width="36" height="36" decoding="async" />
+    <span>DGD<em>.enterprise</em></span>
+  </a>
+  <div class="dgd-nav-row" role="menubar">
+    <a href="/en/" class="dgd-nav-pill" data-href="/en/">Home</a>
+<a href="/en/nosotros/" class="dgd-nav-pill" data-href="/en/nosotros/">About</a>
+<a href="/en/casos/" class="dgd-nav-pill" data-href="/en/casos/">Cases</a>
+<a href="/en/blog/" class="dgd-nav-pill" data-href="/en/blog/">Blog</a>
+<a href="/en/contacto/" class="dgd-nav-pill" data-href="/en/contacto/">Contact</a>
+    <a href="/en/planes/" class="dgd-nav-pill dgd-nav-pill--accent" data-href="/en/planes/">Plans</a>
+    <div class="dgd-nav-lang" role="group" aria-label="Idioma / Language">
+      <span class="dgd-nav-lang-current" aria-current="true">EN</span>
+      <a href="/es/" class="dgd-nav-lang-other" aria-label="Cambiar a español" title="Español">ES</a>
+    </div>
+  </div>
+  <button class="dgd-nav-burger" type="button" aria-label="Main navigation" aria-controls="dgd-nav-mobile" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="dgd-nav-mobile" id="dgd-nav-mobile" hidden>
+    <a href="/en/">Home</a>
+<a href="/en/nosotros/">About</a>
+<a href="/en/casos/">Cases</a>
+<a href="/en/blog/">Blog</a>
+<a href="/en/contacto/">Contact</a>
+    <a href="/en/planes/" class="dgd-nav-pill--accent">Plans</a>
+    <a href="/es/" class="dgd-nav-lang-other">ES · Español</a>
+  </div>
+</nav>
+<style>
+  /* Hide Sandia hamburger Menu + Sandia LogoWrapper (we replace with DGD nav) */
+  sandia-header astro-island[component-export="Menu"] { display: none !important; }
+  sandia-header astro-island[component-export="LogoWrapper"] { display: none !important; }
+  sandia-header > div > a:first-child { display: none !important; }
+
+  .dgd-nav-wrap {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100% - 32px);
+    pointer-events: auto;
+    font-family: 'Quantico', monospace;
+  }
+  .dgd-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(25, 24, 24, .88);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(231, 179, 102, .25);
+    border-radius: 999px;
+    padding: 4px 16px 4px 4px;
+    color: #f6f5f5;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .1em;
+    box-shadow: 0 14px 40px -16px rgba(0,0,0,.5);
+    white-space: nowrap;
+  }
+  .dgd-nav-brand img {
+    display: block;
+    border-radius: 999px;
+  }
+  .dgd-nav-brand em {
+    color: #e7b366;
+    font-style: normal;
+  }
+  .dgd-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(25, 24, 24, .72);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(231, 179, 102, .18);
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: 0 14px 40px -16px rgba(0,0,0,.45);
+  }
+  .dgd-nav-pill {
+    color: #d2cfcf;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: color .18s, background .18s, transform .18s;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .dgd-nav-pill:hover {
+    color: #e7b366;
+    background: rgba(231, 179, 102, .10);
+  }
+  .dgd-nav-pill.is-active {
+    color: #191818;
+    background: #e7b366;
+  }
+  .dgd-nav-pill--accent {
+    color: #e7b366;
+    border: 1.5px solid #e7b366;
+    background: transparent;
+  }
+  .dgd-nav-pill--accent:hover {
+    color: #191818;
+    background: #e7b366;
+  }
+  .dgd-nav-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    margin-left: 4px;
+    background: #191818;
+    border: 1px solid rgba(231, 179, 102, .35);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .dgd-nav-lang-current {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e7b366;
+    color: #191818;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .dgd-nav-lang-other {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    color: #f6f5f5;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    transition: color .15s;
+  }
+  .dgd-nav-lang-other:hover { color: #e7b366; }
+
+  /* Burger toggle (mobile only) */
+  .dgd-nav-burger {
+    display: none;
+    width: 44px; height: 44px;
+    border-radius: 999px;
+    background: rgba(25, 24, 24, .72);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(231, 179, 102, .25);
+    cursor: pointer;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dgd-nav-burger span {
+    display: block;
+    width: 18px; height: 2px;
+    background: #e7b366;
+    transition: transform .2s, opacity .2s;
+  }
+  .dgd-nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .dgd-nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .dgd-nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .dgd-nav-mobile {
+    position: fixed;
+    top: 78px;
+    right: 16px;
+    left: 16px;
+    z-index: 1000;
+    background: rgba(25, 24, 24, .96);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(231, 179, 102, .25);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 30px 70px -20px rgba(0,0,0,.6);
+  }
+  .dgd-nav-mobile a {
+    color: #d2cfcf;
+    text-decoration: none;
+    font-family: 'Quantico', monospace;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: background .15s, color .15s;
+  }
+  .dgd-nav-mobile a:hover { background: rgba(231, 179, 102, .12); color: #e7b366; }
+  .dgd-nav-mobile a.dgd-nav-pill--accent {
+    color: #e7b366;
+    border: 1.5px solid #e7b366;
+    text-align: center;
+    margin-top: 4px;
+  }
+  .dgd-nav-mobile a.dgd-nav-lang-other {
+    color: #f6f5f5;
+    border-top: 1px solid rgba(231, 179, 102, .25);
+    margin-top: 6px;
+    padding-top: 14px;
+    border-radius: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .dgd-nav-pill { font-size: 10.5px; padding: 7px 11px; letter-spacing: .1em; }
+  }
+  @media (max-width: 980px) {
+    .dgd-nav-brand { padding: 3px 12px 3px 3px; }
+    .dgd-nav-brand span { display: none; }
+  }
+  @media (max-width: 900px) {
+    .dgd-nav-wrap { top: 16px; gap: 8px; }
+    .dgd-nav-row { display: none; }
+    .dgd-nav-burger { display: inline-flex; }
+  }
+  @media (min-width: 901px) {
+    .dgd-nav-mobile { display: none !important; }
+  }
+</style>
+<script>
+(function () {
+  function init() {
+    var b = document.querySelector('.dgd-nav-burger');
+    var m = document.getElementById('dgd-nav-mobile');
+    if (!b || !m) return;
+    if (b.__armed) return; b.__armed = true;
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      m.hidden = open;
+    });
+    // mark active link
+    var here = location.pathname.replace(/\/+$/, '/');
+    document.querySelectorAll('.dgd-nav-pill').forEach(function (a) {
+      var href = a.getAttribute('data-href') || a.getAttribute('href');
+      if (href === here) a.classList.add('is-active');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script></body></html> <script type="module" src="/sandia/sandia-bundle/index.astro_astro_type_script_index_0_lang.BgXbFxhO.js"></script>
